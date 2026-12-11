@@ -6,7 +6,8 @@ use App\Domains\Announcement\Models\Traits\Scope\AnnouncementScope;
 use Database\Factories\AnnouncementFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 /**
  * Class Announcement.
@@ -20,8 +21,18 @@ class Announcement extends Model
     public const TYPE_FRONTEND = 'frontend';
     public const TYPE_BACKEND = 'backend';
 
-    protected static $logFillable = true;
-    protected static $logOnlyDirty = true;
+    /**
+     * Activity log options (spatie/laravel-activitylog v5): log the fillable
+     * attributes, only when they change. Same behaviour as the former
+     * $logFillable / $logOnlyDirty static properties.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty();
+    }
+
 
     /**
      * @var string[]
@@ -38,16 +49,10 @@ class Announcement extends Model
     /**
      * @var string[]
      */
-    protected $dates = [
-        'starts_at',
-        'ends_at',
-    ];
-
-    /**
-     * @var string[]
-     */
     protected $casts = [
         'enabled' => 'boolean',
+        'starts_at' => 'datetime',
+        'ends_at' => 'datetime',
     ];
 
     /**

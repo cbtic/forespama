@@ -90,7 +90,7 @@ class AliadosPamaComisionesController extends Controller
 			]);
 		}
 		
-		$monto_retiro = (double) $request->monto_solicitado;
+		$monto_retiro = (float) $request->monto_solicitado;
 
 		if ($monto_retiro <= 0) {
 			return response()->json([
@@ -123,7 +123,7 @@ class AliadosPamaComisionesController extends Controller
 
 			$comision_total = $comprobante->total * ($comprobante->porcentaje_comision / 100);
 
-			$monto_pagado = (double) $comprobante->monto_pagado_comision;
+			$monto_pagado = (float) $comprobante->monto_pagado_comision;
 
 			$comision_pendiente = $comision_total - $monto_pagado;
 
@@ -144,7 +144,7 @@ class AliadosPamaComisionesController extends Controller
 
 		$ultimo_parametro = $comision_parametro_model->getUltimoParametro();
 
-		$minimo_retiro = (double) $ultimo_parametro[0]->minimo_retiro;
+		$minimo_retiro = (float) $ultimo_parametro[0]->minimo_retiro;
 		
 		if($monto_retiro < $minimo_retiro){
 
@@ -165,7 +165,7 @@ class AliadosPamaComisionesController extends Controller
 
 			$comision_total = $comprobante->total * ($comprobante->porcentaje_comision / 100);
 
-			$monto_pagado_actual = (double) $comprobante->monto_pagado_comision;
+			$monto_pagado_actual = (float) $comprobante->monto_pagado_comision;
 
 			$monto_pendiente = $comision_total - $monto_pagado_actual;
 

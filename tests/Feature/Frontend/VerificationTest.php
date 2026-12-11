@@ -12,7 +12,7 @@ use Tests\TestCase;
  */
 class VerificationTest extends TestCase
 {
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function an_unverified_user_cannot_access_dashboard()
     {
         $user = User::factory()->unconfirmed()->create();
@@ -22,7 +22,7 @@ class VerificationTest extends TestCase
         $this->get('/dashboard')->assertRedirect('/email/verify');
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function an_unverified_user_cannot_access_account()
     {
         $user = User::factory()->unconfirmed()->create();
@@ -32,7 +32,7 @@ class VerificationTest extends TestCase
         $this->get('/account')->assertRedirect('/email/verify');
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_resend_the_verification_email()
     {
         Notification::fake();

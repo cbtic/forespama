@@ -15,7 +15,7 @@ return [
     |
     */
 
-    'default' => env('CACHE_DRIVER', 'file'),
+    'default' => env('CACHE_STORE', env('CACHE_DRIVER', 'file')),
 
     /*
     |--------------------------------------------------------------------------
@@ -106,5 +106,17 @@ return [
     */
 
     'prefix' => env('CACHE_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_').'_cache'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Serializable Classes (Laravel 13)
+    |--------------------------------------------------------------------------
+    |
+    | false = PHP objects are never unserialized from the cache. The app only
+    | caches arrays/scalars, so this hardening has no functional impact.
+    |
+    */
+
+    'serializable_classes' => false,
 
 ];

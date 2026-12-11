@@ -13,13 +13,13 @@ use Tests\TestCase;
  */
 class LoginTest extends TestCase
 {
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function the_login_route_exists()
     {
         $this->get('/login')->assertStatus(200);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function login_requires_validation()
     {
         $response = $this->post('/login');
@@ -27,7 +27,7 @@ class LoginTest extends TestCase
         $response->assertSessionHasErrors(['email', 'password']);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_login_with_email_and_password()
     {
         Event::fake();
@@ -49,7 +49,7 @@ class LoginTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function inactive_users_cant_login()
     {
         User::factory()->inactive()->create([
@@ -66,7 +66,7 @@ class LoginTest extends TestCase
         $this->assertFalse($this->isAuthenticated());
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function cant_login_with_invalid_credentials()
     {
         $this->withoutExceptionHandling();
@@ -81,7 +81,7 @@ class LoginTest extends TestCase
         $this->assertFalse($this->isAuthenticated());
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_users_ip_and_login_time_is_updated_on_login()
     {
         $user = User::factory()->create([
@@ -103,7 +103,7 @@ class LoginTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_log_out()
     {
         $user = User::factory()->create();

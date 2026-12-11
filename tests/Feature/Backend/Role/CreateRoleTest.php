@@ -17,7 +17,7 @@ class CreateRoleTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function an_admin_can_access_the_create_role_page()
     {
         $this->loginAsAdmin();
@@ -25,7 +25,7 @@ class CreateRoleTest extends TestCase
         $this->get('/admin/auth/role/create')->assertOk();
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function create_role_requires_validation()
     {
         $this->loginAsAdmin();
@@ -35,7 +35,7 @@ class CreateRoleTest extends TestCase
         $response->assertSessionHasErrors('type', 'name');
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function the_name_must_be_unique()
     {
         $this->loginAsAdmin();
@@ -45,7 +45,7 @@ class CreateRoleTest extends TestCase
         $response->assertSessionHasErrors('name');
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_role_can_be_created()
     {
         Event::fake();
@@ -73,7 +73,7 @@ class CreateRoleTest extends TestCase
         Event::assertDispatched(RoleCreated::class);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function only_admin_can_create_roles()
     {
         $this->actingAs(User::factory()->admin()->create());

@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Frontend;
 
+
+use App\Exports\ProductosController\InvoicesExport2;
+use App\Exports\ProductosController\InvoicesExport;
 use App\Http\Requests\ProductoRequest;
 use App\Models\Producto;
 use App\Models\TablaMaestra;
@@ -35,7 +38,7 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
-use Google\Cloud\Vision\V1\ImageAnnotatorClient;
+use App\Support\GoogleVision;
 use GuzzleHttp\Client;
 
 class ProductosController extends Controller
@@ -694,15 +697,8 @@ class ProductosController extends Controller
 
             //dd($rutaFinal);exit();
 
-            $vision = new ImageAnnotatorClient([
-                'credentials' => $keyFile,
-            ]);
-
             $image = file_get_contents($imagePath);
-            $response = $vision->textDetection($image);
-            $texts = $response->getTextAnnotations();
-
-            $vision->close();
+            $texts = GoogleVision::textAnnotations($image, $keyFile);
 
             if (count($texts) === 0) {
                 return response()->json(['error' => 'No se detectó texto en la imagen.']);
@@ -845,13 +841,8 @@ class ProductosController extends Controller
         $imagePath = public_path('prueba.jpeg');
         $keyFile = storage_path('app/google-key.json');
 
-        $visionClient = new ImageAnnotatorClient([
-            'credentials' => $keyFile,
-        ]);
-
         $image = file_get_contents($imagePath);
-        $response = $visionClient->textDetection($image);
-        $texts = $response->getTextAnnotations();
+        $texts = GoogleVision::textAnnotations($image, $keyFile);
 
         if (count($texts) > 0) {
             $texto = $texts[0]->getDescription();
@@ -1108,141 +1099,5 @@ class ProductosController extends Controller
 		
         return response()->json(['success' => 'Precio de Producto guardado exitosamente.']);
 
-    }
-}
-
-class InvoicesExport implements FromArray, WithHeadings, WithStyles
-{
-	protected $invoices;
-
-	public function __construct(array $invoices)
-	{
-		$this->invoices = $invoices;
-	}
-
-	public function array(): array
-	{
-		return $this->invoices;
-	}
-
-    public function headings(): array
-    {
-        return ["N°","Id","Bien/Servicio","Tipo Origen Producto","Serie","Denominación","Código","Unidad Producto","Contenido","Unidad Medida","Marca","Familia","Sub Familia","Familia Contable","Estado Bien","F. Vencimiento","Stock Minimo","Tiene Imagen","Aprobado","Usuario Inserta","Estado"];
-    }
-
-	public function styles(Worksheet $sheet)
-    {
-
-		$sheet->mergeCells('A1:U1');
-
-        $sheet->setCellValue('A1', "LISTA DE PRODUCTOS - FORESPAMA");
-        $sheet->getStyle('A1:U1')->applyFromArray([
-            'font' => [
-                'bold' => true,
-                'color' => ['rgb' => 'FFFFFF'],
-            ],
-            'fill' => [
-                'fillType' => Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '246257'],
-            ],
-            'alignment' => [
-                'horizontal' => Alignment::HORIZONTAL_CENTER,
-            ],
-        ]);
-
-		$sheet->getStyle('A1')->getAlignment()->setWrapText(true);
-		$sheet->getRowDimension(1)->setRowHeight(30);
-
-        $sheet->getStyle('A2:U2')->applyFromArray([
-            'font' => [
-                'bold' => true,
-                'color' => ['rgb' => '000000'],
-            ],
-            'fill' => [
-                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '2EB85C'],
-            ],
-			'alignment' => [
-			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
-    		],
-        ]);
-
-		$sheet->fromArray($this->headings(), NULL, 'A2');
-
-		/*$sheet->getStyle('L3:L'.$sheet->getHighestRow())
-		->getNumberFormat()
-		->setFormatCode(\PhpOffice\PhpSpreadsheet\Style\NumberFormat::FORMAT_NUMBER_00);*/ //SIRVE PARA PONER 2 DECIMALES A ESA COLUMNA
-        
-        foreach (range('A', 'U') as $col) {
-            $sheet->getColumnDimension($col)->setAutoSize(true);
-        }
-    }
-}
-
-class InvoicesExport2 implements FromArray, WithHeadings, WithStyles
-{
-	protected $invoices;
-
-	public function __construct(array $invoices)
-	{
-		$this->invoices = $invoices;
-	}
-
-	public function array(): array
-	{
-		return $this->invoices;
-	}
-
-    public function headings(): array
-    {
-        return ["N°","Id","Denominación","Código","Unidad Producto","Categoria","Sub Categoria","Modelo","Packet","Medida","Peso","Estado"];
-    }
-
-	public function styles(Worksheet $sheet)
-    {
-
-		$sheet->mergeCells('A1:L1');
-
-        $sheet->setCellValue('A1', "REPORTE DE PRODUCTOS - FORESPAMA");
-        $sheet->getStyle('A1:L1')->applyFromArray([
-            'font' => [
-                'bold' => true,
-                'color' => ['rgb' => 'FFFFFF'],
-            ],
-            'fill' => [
-                'fillType' => Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '246257'],
-            ],
-            'alignment' => [
-                'horizontal' => Alignment::HORIZONTAL_CENTER,
-            ],
-        ]);
-
-		$sheet->getStyle('A1')->getAlignment()->setWrapText(true);
-		$sheet->getRowDimension(1)->setRowHeight(30);
-
-        $sheet->getStyle('A2:L2')->applyFromArray([
-            'font' => [
-                'bold' => true,
-                'color' => ['rgb' => '000000'],
-            ],
-            'fill' => [
-                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '2EB85C'],
-            ],
-			'alignment' => [
-			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
-    		],
-        ]);
-
-		$sheet->fromArray($this->headings(), NULL, 'A2');
-
-		/*$sheet->getStyle('L3:L'.$sheet->getHighestRow())
-		->getNumberFormat()
-		->setFormatCode(\PhpOffice\PhpSpreadsheet\Style\NumberFormat::FORMAT_NUMBER_00);*/ //SIRVE PARA PONER 2 DECIMALES A ESA COLUMNA
-        
-        foreach (range('A', 'L') as $col) {
-            $sheet->getColumnDimension($col)->setAutoSize(true);
-        }
     }
 }

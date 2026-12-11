@@ -6,3 +6,8 @@
 @import "../select";
 //Live View Tables
 @import "../live_view_tables";
+// rappasoft/laravel-livewire-tables v3 gives Bootstrap rows a leading "bg-light"/"bg-white" class;
+// CoreUI 3 turns any element whose class starts with "bg-" white-text ([class^="bg-"]).
+.laravel-livewire-table tbody tr.rappasoft-striped-row {
+    color: inherit;
+}

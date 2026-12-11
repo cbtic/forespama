@@ -18,7 +18,7 @@ class CreateUserTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function an_admin_can_access_the_create_user_page()
     {
         $this->loginAsAdmin();
@@ -28,7 +28,7 @@ class CreateUserTest extends TestCase
         $response->assertOk();
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function create_user_requires_validation()
     {
         $this->loginAsAdmin();
@@ -38,7 +38,7 @@ class CreateUserTest extends TestCase
         $response->assertSessionHasErrors(['type', 'name', 'email', 'password']);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function user_email_needs_to_be_unique()
     {
         $this->loginAsAdmin();
@@ -52,7 +52,7 @@ class CreateUserTest extends TestCase
         $response->assertSessionHasErrors('email');
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function admin_can_create_new_user()
     {
         Event::fake();
@@ -92,7 +92,7 @@ class CreateUserTest extends TestCase
         Event::assertDispatched(UserCreated::class);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function when_an_unconfirmed_user_is_created_a_notification_will_be_sent()
     {
         Notification::fake();
@@ -118,7 +118,7 @@ class CreateUserTest extends TestCase
         Notification::assertSentTo($user, VerifyEmail::class);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function only_admin_can_create_users()
     {
         $this->actingAs(User::factory()->admin()->create());

@@ -16,7 +16,7 @@ class DeleteRoleTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_role_can_be_deleted()
     {
         Event::fake();
@@ -34,7 +34,7 @@ class DeleteRoleTest extends TestCase
         Event::assertDispatched(RoleDeleted::class);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function the_admin_role_can_not_be_deleted()
     {
         $this->loginAsAdmin();
@@ -48,7 +48,7 @@ class DeleteRoleTest extends TestCase
         $this->assertDatabaseHas(config('permission.table_names.roles'), ['id' => $role->id]);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_role_with_assigned_users_cant_be_deleted()
     {
         $this->loginAsAdmin();
@@ -64,7 +64,7 @@ class DeleteRoleTest extends TestCase
         $this->assertDatabaseHas(config('permission.table_names.roles'), ['id' => $role->id]);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function only_admin_can_delete_roles()
     {
         $this->actingAs(User::factory()->admin()->create());

@@ -198,4 +198,15 @@ return [
 
     'same_site' => 'lax',
 
+    /*
+    |--------------------------------------------------------------------------
+    | Session Serialization (Laravel 13)
+    |--------------------------------------------------------------------------
+    |
+    | Kept as "php" so that sessions created before the upgrade stay valid.
+    |
+    */
+
+    'serialization' => env('SESSION_SERIALIZATION', 'php'),
+
 ];

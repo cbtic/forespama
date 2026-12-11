@@ -13,7 +13,7 @@
                 <input
                     type="text"
                     id="code"
-                    wire:model.lazy="code"
+                    wire:model.blur="code"
                     minlength="6"
                     class="form-control"
                     placeholder="{{ __('Authorization Code') }}"

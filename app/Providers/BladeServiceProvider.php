@@ -17,6 +17,18 @@ class BladeServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->registerCaptcha();
+        $this->registerDisplayDate();
+    }
+
+    /**
+     * @displayDate($date[, $format[, $formatTimezone[, $enableTranslation]]])
+     * Formerly provided by jamesmills/laravel-timezone.
+     */
+    protected function registerDisplayDate(): void
+    {
+        Blade::directive('displayDate', function ($expression) {
+            return "<?php echo e(timezone()->convertToLocal({$expression})); ?>";
+        });
     }
 
     /**

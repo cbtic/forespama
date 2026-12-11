@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Frontend;
 
+
+use App\Exports\AsientoContableVentaController\InvoicesExport;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\AsientoContableVenta;
@@ -552,78 +554,5 @@ class AsientoContableVentaController extends Controller
 		$export = new InvoicesExport([$variable]);
 		return Excel::download($export, 'Reporte_asientos_contables_ventas.xlsx');
 		
-    }
-}
-
-class InvoicesExport implements FromArray, WithHeadings, WithStyles
-{
-    
-	protected $invoices;
-
-	public function __construct(array $invoices)
-	{
-		$this->invoices = $invoices;
-	}
-
-	public function array(): array
-	{
-		return $this->invoices;
-	}
-
-    public function headings(): array
-    {
-        return ["N°", "Cuenta", "Annomes", "Subdiario", "Comprobante", "Fecha Registro", "Tipo Anexo", "Codigo Cliente", "Tipo Documento", "Numero Documento", "Fecha Documento", "Igv", "Importe", "Glosa", "Glosa Movimiento", "Debe/Haber", "Ruc Cliente", "Razón Social", "Fecha Vencimiento", "Migrado", "Fecha Migrado"];
-    }
-
-	public function styles(Worksheet $sheet)
-    {
-
-		$sheet->mergeCells('A1:U1');
-
-        $sheet->setCellValue('A1', "REPORTE ASIENTO CONTABLE VENTAS - FORESPAMA");
-        $sheet->getStyle('A1:U1')->applyFromArray([
-            'font' => [
-                'bold' => true,
-                'color' => ['rgb' => 'FFFFFF'],
-            ],
-            'fill' => [
-                'fillType' => Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '246257'],
-            ],
-            'alignment' => [
-                'horizontal' => Alignment::HORIZONTAL_CENTER,
-            ],
-        ]);
-
-		$sheet->getStyle('A1')->getAlignment()->setWrapText(true);
-		$sheet->getRowDimension(1)->setRowHeight(30);
-
-        $sheet->getStyle('A2:U2')->applyFromArray([
-            'font' => [
-                'bold' => true,
-                'color' => ['rgb' => '000000'],
-            ],
-            'fill' => [
-                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '2EB85C'],
-            ],
-			'alignment' => [
-			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
-    		],
-        ]);
-
-		$sheet->fromArray($this->headings(), NULL, 'A2');
-
-		$sheet->getStyle('L3:L'.$sheet->getHighestRow())
-		->getNumberFormat()
-		->setFormatCode('#,##0.00');
-
-        $sheet->getStyle('M3:M'.$sheet->getHighestRow())
-		->getNumberFormat()
-		->setFormatCode('#,##0.00');
-        
-        foreach (range('A', 'U') as $col) {
-            $sheet->getColumnDimension($col)->setAutoSize(true);
-        }
     }
 }

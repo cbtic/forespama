@@ -10,7 +10,7 @@ use Tests\TestCase;
  */
 class DashboardTest extends TestCase
 {
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function only_authenticated_users_can_access_their_account()
     {
         $this->get('/dashboard')->assertRedirect('/login');

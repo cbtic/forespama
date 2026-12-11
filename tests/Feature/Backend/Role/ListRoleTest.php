@@ -13,7 +13,7 @@ class ListRoleTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function an_admin_can_access_the_role_index_page()
     {
         $this->loginAsAdmin();
@@ -21,7 +21,7 @@ class ListRoleTest extends TestCase
         $this->get('/admin/auth/role')->assertOk();
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function only_admin_can_view_roles()
     {
         $this->actingAs(User::factory()->admin()->create());

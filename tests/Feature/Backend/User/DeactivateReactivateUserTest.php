@@ -15,7 +15,7 @@ class DeactivateReactivateUserTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function only_a_user_with_correct_permissions_can_visit_deactivated_users()
     {
         $this->actingAs($user = User::factory()->admin()->create());
@@ -31,7 +31,7 @@ class DeactivateReactivateUserTest extends TestCase
         $response->assertSessionHas('flash_danger', __('You do not have access to do that.'));
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_with_the_correct_permissions_can_reactivate_a_user()
     {
         Event::fake();
@@ -57,7 +57,7 @@ class DeactivateReactivateUserTest extends TestCase
         Event::assertDispatched(UserStatusChanged::class);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_without_the_correct_permissions_can_not_reactivate_a_user()
     {
         $this->actingAs(User::factory()->admin()->create());
@@ -79,7 +79,7 @@ class DeactivateReactivateUserTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_with_the_correct_permissions_can_deactivate_a_user()
     {
         Event::fake();
@@ -105,7 +105,7 @@ class DeactivateReactivateUserTest extends TestCase
         Event::assertDispatched(UserStatusChanged::class);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_without_the_correct_permissions_can_not_deactivate_a_user()
     {
         $this->actingAs(User::factory()->admin()->create());
@@ -127,7 +127,7 @@ class DeactivateReactivateUserTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_not_deactivate_themselves()
     {
         $this->actingAs($user = User::factory()->admin()->create());
@@ -139,7 +139,7 @@ class DeactivateReactivateUserTest extends TestCase
         $response->assertSessionHas('flash_danger', __('You can not do that to yourself.'));
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_not_deactivate_the_master_admin()
     {
         $this->actingAs($user = User::factory()->admin()->create());

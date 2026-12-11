@@ -16,7 +16,7 @@ class DeleteUserTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function an_admin_can_access_deleted_users_page()
     {
         $this->loginAsAdmin();
@@ -34,7 +34,7 @@ class DeleteUserTest extends TestCase
         $response->assertSessionHas('flash_danger', __('You do not have access to do that.'));
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_be_deleted()
     {
         Event::fake();
@@ -52,7 +52,7 @@ class DeleteUserTest extends TestCase
         Event::assertDispatched(UserDeleted::class);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_be_permanently_deleted()
     {
         Event::fake();
@@ -74,7 +74,7 @@ class DeleteUserTest extends TestCase
         Event::assertDispatched(UserDestroyed::class);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_cant_be_permanently_deleted_if_the_option_is_off()
     {
         config(['boilerplate.access.user.permanently_delete' => false]);
@@ -90,7 +90,7 @@ class DeleteUserTest extends TestCase
         $this->assertSoftDeleted('users', ['id' => $user->id]);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_be_restored()
     {
         $this->loginAsAdmin();
@@ -106,7 +106,7 @@ class DeleteUserTest extends TestCase
         $this->assertDatabaseHas('users', ['id' => $user->id]);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function the_master_administrator_can_not_be_deleted()
     {
         $admin = $this->getMasterAdmin();
@@ -121,7 +121,7 @@ class DeleteUserTest extends TestCase
         $this->assertDatabaseHas('users', ['id' => $admin->id, 'deleted_at' => null]);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_not_delete_themselves()
     {
         $user = User::factory()->admin()->create();
@@ -135,7 +135,7 @@ class DeleteUserTest extends TestCase
         $this->assertDatabaseHas('users', ['id' => $user->id, 'deleted_at' => null]);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function only_admin_can_delete_users()
     {
         $this->actingAs(User::factory()->create());

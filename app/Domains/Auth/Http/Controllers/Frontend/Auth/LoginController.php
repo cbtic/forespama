@@ -7,7 +7,8 @@ use App\Rules\Captcha;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
-use LangleyFoxall\LaravelNISTPasswordRules\PasswordRules;
+use Laragear\TwoFactor\Facades\Auth2FA;
+use App\Rules\PasswordRules;
 use App\Models\Sede;
 /**
  * Class LoginController.
@@ -59,6 +60,14 @@ class LoginController
      */
     protected function validateLogin(Request $request)
     {
+        // Second step of a 2FA login: only the code is posted, the credentials
+        // were kept in the session by laragear/two-factor (see attemptLogin).
+        if ($request->has('2fa_code') && $request->session()->has(config('two-factor.login.key', '_2fa_login'))) {
+            $request->validate(['2fa_code' => ['required', 'string', 'max:20']]);
+
+            return;
+        }
+
         $request->validate([
             //'sede' => ['required'],
             $this->username() => ['required', 'max:255', 'string'],
@@ -71,9 +80,12 @@ class LoginController
 
     /**
      * Overidden for 2FA
-     * https://github.com/DarkGhostHunter/Laraguard#protecting-the-login.
+     * https://github.com/Laragear/TwoFactor#logging-in
      *
-     * Attempt to log the user into the application.
+     * Attempt to log the user into the application. When the user has Two
+     * Factor Authentication enabled, Auth2FA answers with the code form
+     * (resources/views/vendor/two-factor/login.blade.php) and the login is
+     * completed once the code is posted back to this same route.
      *
      * @param  \Illuminate\Http\Request  $request
      * @return bool
@@ -81,7 +93,7 @@ class LoginController
     protected function attemptLogin(Request $request)
     {
         try {
-            return $this->guard()->attempt(
+            return Auth2FA::view('two-factor::login')->attempt(
                 $this->credentials($request),
                 $request->filled('remember')
             );

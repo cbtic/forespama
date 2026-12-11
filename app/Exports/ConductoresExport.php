@@ -13,7 +13,7 @@ class ConductoresExport implements FromCollection
         $this->conductores = $conductores;
     }
 
-    public function collection()
+    public function collection(): \Illuminate\Support\Enumerable
     {
         return Conductores::whereIn('id', $this->conductores)->get();
     }

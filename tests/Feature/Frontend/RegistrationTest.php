@@ -12,13 +12,13 @@ use Tests\TestCase;
  */
 class RegistrationTest extends TestCase
 {
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function the_register_route_exists()
     {
         $this->get('/register')->assertOk();
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function registration_requires_validation()
     {
         $response = $this->post('/register');
@@ -26,7 +26,7 @@ class RegistrationTest extends TestCase
         $response->assertSessionHasErrors(['name', 'email', 'password', 'terms']);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function email_must_be_unique()
     {
         User::factory()->create(['email' => 'john@example.com']);
@@ -41,7 +41,7 @@ class RegistrationTest extends TestCase
         $response->assertSessionHasErrors('email');
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function password_must_be_confirmed()
     {
         $response = $this->post('/register', [
@@ -53,7 +53,7 @@ class RegistrationTest extends TestCase
         $response->assertSessionHasErrors('password');
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function passwords_must_be_equivalent()
     {
         $response = $this->post('/register', [
@@ -66,7 +66,7 @@ class RegistrationTest extends TestCase
         $response->assertSessionHasErrors('password');
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function user_registration_can_be_disabled()
     {
         config(['boilerplate.access.user.registration' => false]);
@@ -74,7 +74,7 @@ class RegistrationTest extends TestCase
         $this->get('/register')->assertStatus(404);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_register_an_account()
     {
         $this->post('/register', [
@@ -93,7 +93,7 @@ class RegistrationTest extends TestCase
         $this->assertTrue(Hash::check('OC4Nzu270N!QBVi%U%qX', $user->password));
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_cant_register_an_account_if_they_dont_accept_the_terms()
     {
         $response = $this->post('/register', [

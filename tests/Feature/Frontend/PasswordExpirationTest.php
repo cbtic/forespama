@@ -10,7 +10,7 @@ use Tests\TestCase;
  */
 class PasswordExpirationTest extends TestCase
 {
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_access_the_password_expired()
     {
         config(['boilerplate.access.user.password_expires_days' => 30]);
@@ -22,7 +22,7 @@ class PasswordExpirationTest extends TestCase
         $this->get('/password/expired')->assertOk();
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_with_an_expired_password_cannot_access_dashboard()
     {
         $user = User::factory()->passwordExpired()->create();
@@ -36,7 +36,7 @@ class PasswordExpirationTest extends TestCase
         ]));
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_with_an_expired_password_cannot_access_account()
     {
         $user = User::factory()->passwordExpired()->create();
@@ -50,7 +50,7 @@ class PasswordExpirationTest extends TestCase
         ]));
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function password_expiration_update_requires_validation()
     {
         $this->actingAs(User::factory()->create());
@@ -60,7 +60,7 @@ class PasswordExpirationTest extends TestCase
         $response->assertSessionHasErrors(['current_password', 'password']);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_update_their_expired_password()
     {
         $user = User::factory()->passwordExpired()->create();

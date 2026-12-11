@@ -10,7 +10,7 @@ use Tests\TestCase;
  */
 class ToBeLoggedOutTest extends TestCase
 {
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function the_user_can_be_forced_logged_out()
     {
         $user = User::factory()->user()->create(['to_be_logged_out' => false]);

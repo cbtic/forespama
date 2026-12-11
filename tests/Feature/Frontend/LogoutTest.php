@@ -10,7 +10,7 @@ use Tests\TestCase;
  */
 class LogoutTest extends TestCase
 {
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function the_user_can_logout()
     {
         $this->actingAs($user = User::factory()->create());

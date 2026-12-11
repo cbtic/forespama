@@ -12,6 +12,13 @@ return [
 
     'modal-centered' => true,
 
+    // grafite/forms v8 caps HasOne/HasMany option lists (500 by default). v6 listed
+    // every related record, so the cap is set high to keep the same selects.
+    'relationships' => [
+        'limit' => 100000,
+        'truncated_label' => 'Mostrando los primeros :limit resultados',
+    ],
+
     'buttons' => [
         'submit' => 'btn btn-primary',
         'edit' => 'btn btn-outline-primary',
@@ -40,6 +47,8 @@ return [
 
         'group-class' => 'form-group mb-3',
         'input-class' => 'form-control',
+        'select-class' => 'form-control', // Bootstrap 4 (v8 default is BS5 'form-select')
+        'range-class' => 'form-control-range', // Bootstrap 4 (v8 default is BS5 'form-range')
         'label-class' => 'control-label',
         'label-check-class' => 'form-check-label',
         'before-after-input-wrapper' => 'input-group',

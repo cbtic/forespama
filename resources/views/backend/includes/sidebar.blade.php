@@ -85,15 +85,9 @@
                     <ul class="c-sidebar-nav-dropdown-items">
                         <li class="c-sidebar-nav-item">
                             <x-utils.link
-                                :href="route('log-viewer::dashboard')"
+                                :href="route('log-viewer.index')"
                                 class="c-sidebar-nav-link"
                                 :text="__('Dashboard')" />
-                        </li>
-                        <li class="c-sidebar-nav-item">
-                            <x-utils.link
-                                :href="route('log-viewer::logs.list')"
-                                class="c-sidebar-nav-link"
-                                :text="__('Logs')" />
                         </li>
                     </ul>
                 </li>

@@ -10,7 +10,7 @@ use Tests\TestCase;
  */
 class AnnouncementTest extends TestCase
 {
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function announcement_is_only_visible_on_frontend()
     {
         $announcement = Announcement::factory()->enabled()->frontend()->noDates()->create();
@@ -26,7 +26,7 @@ class AnnouncementTest extends TestCase
         $response->assertDontSee($announcement->message);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function announcement_is_only_visible_on_backend()
     {
         $announcement = Announcement::factory()->enabled()->backend()->noDates()->create();
@@ -42,7 +42,7 @@ class AnnouncementTest extends TestCase
         $response->assertSee($announcement->message);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function announcement_is_visible_globally()
     {
         $announcement = Announcement::factory()->enabled()->global()->noDates()->create();
@@ -58,7 +58,7 @@ class AnnouncementTest extends TestCase
         $response->assertSee($announcement->message);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_disabled_announcement_does_not_show()
     {
         $announcement = Announcement::factory()->disabled()->global()->noDates()->create();
@@ -68,7 +68,7 @@ class AnnouncementTest extends TestCase
         $response->assertDontSee($announcement->message);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function an_announcement_inside_of_date_range_shows()
     {
         $announcement = Announcement::factory()->enabled()->global()->insideDateRange()->create();
@@ -78,7 +78,7 @@ class AnnouncementTest extends TestCase
         $response->assertSee($announcement->message);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function an_announcement_outside_of_date_range_doesnt_show()
     {
         $announcement = Announcement::factory()->enabled()->global()->outsideDateRange()->create();

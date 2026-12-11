@@ -9,7 +9,7 @@ use Tests\TestCase;
  */
 class HomeTest extends TestCase
 {
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function the_home_page_exists()
     {
         $this->get('/')->assertOk();

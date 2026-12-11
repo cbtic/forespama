@@ -20,7 +20,6 @@ mix.setPublicPath('public')
     .js('resources/js/backend/app.js', 'js/backend.js')
     .js('resources/js/app.js', 'js/app.js')
     .extract([
-        'alpinejs',
         'jquery',
         'bootstrap',
         'popper.js',

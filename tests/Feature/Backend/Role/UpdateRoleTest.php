@@ -17,7 +17,7 @@ class UpdateRoleTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function the_name_is_required()
     {
         $role = Role::factory()->create();
@@ -29,7 +29,7 @@ class UpdateRoleTest extends TestCase
         $response->assertSessionHasErrors('name');
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_role_name_can_be_updated()
     {
         Event::fake();
@@ -59,7 +59,7 @@ class UpdateRoleTest extends TestCase
         Event::assertDispatched(RoleUpdated::class);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function the_admin_role_can_not_be_updated()
     {
         $this->loginAsAdmin();
@@ -77,7 +77,7 @@ class UpdateRoleTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function only_admin_can_edit_roles()
     {
         $this->loginAsAdmin();
@@ -87,7 +87,7 @@ class UpdateRoleTest extends TestCase
         $this->get("/admin/auth/role/{$role->id}/edit")->assertOk();
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function the_admin_role_can_not_be_edited()
     {
         $this->loginAsAdmin();
@@ -99,7 +99,7 @@ class UpdateRoleTest extends TestCase
         $response->assertSessionHas(['flash_danger' => __('You can not edit the Administrator role.')]);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_non_admin_can_not_edit_roles()
     {
         $this->actingAs(User::factory()->create());
@@ -111,7 +111,7 @@ class UpdateRoleTest extends TestCase
         $response->assertSessionHas('flash_danger', __('You do not have access to do that.'));
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function only_admin_can_update_roles()
     {
         $this->actingAs(User::factory()->admin()->create());

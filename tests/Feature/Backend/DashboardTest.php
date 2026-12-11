@@ -13,13 +13,13 @@ class DashboardTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function unauthenticated_users_cant_access_admin_dashboard()
     {
         $this->get('/admin/dashboard')->assertRedirect('/login');
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function not_authorized_users_cant_access_admin_dashboard()
     {
         $this->actingAs(User::factory()->user()->create());
@@ -31,7 +31,7 @@ class DashboardTest extends TestCase
         $response->assertSessionHas('flash_danger', __('You do not have access to do that.'));
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function admin_can_access_admin_dashboard()
     {
         $this->loginAsAdmin();

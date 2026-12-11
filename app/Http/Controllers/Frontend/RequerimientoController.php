@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Frontend;
 
+
+use App\Exports\RequerimientoController\InvoicesExport2;
+use App\Exports\RequerimientoController\InvoicesExport;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Requerimiento;
@@ -1485,133 +1488,5 @@ class RequerimientoController extends Controller
 
         return response()->json(['success' => 'Requerimiento de Insumos generado exitosamente.']);
         
-    }
-}
-
-class InvoicesExport implements FromArray, WithHeadings, WithStyles
-{
-	protected $invoices;
-
-	public function __construct(array $invoices)
-	{
-		$this->invoices = $invoices;
-	}
-
-	public function array(): array
-	{
-		return $this->invoices;
-	}
-
-    public function headings(): array
-    {
-        return ["N","Tipo Documento","Fecha","Numero Requerimiento","Almacen","Situacion", "Responsable Atencion", "Estado Atencion", "Tipo Requerimiento", "Usuario Solicitante"];
-    }
-
-	public function styles(Worksheet $sheet)
-    {
-
-		$sheet->mergeCells('A1:J1');
-
-        $sheet->setCellValue('A1', "REPORTE DE REQUERIMIENTOS - FORESPAMA");
-        $sheet->getStyle('A1:J1')->applyFromArray([
-            'font' => [
-                'bold' => true,
-                'color' => ['rgb' => 'FFFFFF'],
-            ],
-            'fill' => [
-                'fillType' => Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '246257'],
-            ],
-            'alignment' => [
-                'horizontal' => Alignment::HORIZONTAL_CENTER,
-            ],
-        ]);
-
-		$sheet->getStyle('A1')->getAlignment()->setWrapText(true);
-		$sheet->getRowDimension(1)->setRowHeight(30);
-
-        $sheet->getStyle('A2:J2')->applyFromArray([
-            'font' => [
-                'bold' => true,
-                'color' => ['rgb' => '000000'],
-            ],
-            'fill' => [
-                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '2EB85C'],
-            ],
-			'alignment' => [
-			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
-    		],
-        ]);
-
-		$sheet->fromArray($this->headings(), NULL, 'A2');
-
-        foreach (range('A', 'J') as $col) {
-            $sheet->getColumnDimension($col)->setAutoSize(true);
-        }
-    }
-}
-
-class InvoicesExport2 implements FromArray, WithHeadings, WithStyles
-{
-	protected $invoices;
-
-	public function __construct(array $invoices)
-	{
-		$this->invoices = $invoices;
-	}
-
-	public function array(): array
-	{
-		return $this->invoices;
-	}
-
-    public function headings(): array
-    {
-        return ["N","Tipo Documento","Fecha","Numero Requerimiento","Almacen", "Responsable Atencion", "Producto", "Codigo", "Unidad Medida", "Marca", "Cantidad", "Cantidad Atendida", "Persona Solicita", "Prioridad", "Observacion", "Usuario Solicita Requerimiento", "Estado"];
-    }
-
-	public function styles(Worksheet $sheet)
-    {
-
-		$sheet->mergeCells('A1:Q1');
-
-        $sheet->setCellValue('A1', "REPORTE DE DETALLE DE REQUERIMIENTO - FORESPAMA");
-        $sheet->getStyle('A1:Q1')->applyFromArray([
-            'font' => [
-                'bold' => true,
-                'color' => ['rgb' => 'FFFFFF'],
-            ],
-            'fill' => [
-                'fillType' => Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '246257'],
-            ],
-            'alignment' => [
-                'horizontal' => Alignment::HORIZONTAL_CENTER,
-            ],
-        ]);
-
-		$sheet->getStyle('A1')->getAlignment()->setWrapText(true);
-		$sheet->getRowDimension(1)->setRowHeight(30);
-
-        $sheet->getStyle('A2:Q2')->applyFromArray([
-            'font' => [
-                'bold' => true,
-                'color' => ['rgb' => '000000'],
-            ],
-            'fill' => [
-                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '2EB85C'],
-            ],
-			'alignment' => [
-			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
-    		],
-        ]);
-
-		$sheet->fromArray($this->headings(), NULL, 'A2');
-        
-        foreach (range('A', 'Q') as $col) {
-            $sheet->getColumnDimension($col)->setAutoSize(true);
-        }
     }
 }

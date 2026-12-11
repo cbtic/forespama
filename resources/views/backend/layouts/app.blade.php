@@ -63,12 +63,8 @@
 
     @stack('after-scripts')
     @include('sweetalert::alert')
+    {{-- Livewire 4 already bundles Alpine.js 3: no separate Alpine script (it would load twice). --}}
     <livewire:scripts />
-    <script src="//unpkg.com/alpinejs" defer></script>
-
-   @include('sweetalert::alert')
-    <livewire:scripts />
-    <script src="//unpkg.com/alpinejs" defer></script>
 
     <script>
 

@@ -10,7 +10,7 @@ use Tests\TestCase;
  */
 class UserAccountTest extends TestCase
 {
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function only_authenticated_users_can_access_their_account()
     {
         $this->get('/account')->assertRedirect('/login');
@@ -20,7 +20,7 @@ class UserAccountTest extends TestCase
         $this->get('/account')->assertOk();
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function profile_update_requires_validation()
     {
         $this->actingAs(User::factory()->create());
@@ -38,7 +38,7 @@ class UserAccountTest extends TestCase
         $response->assertSessionHasErrors('name');
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_update_their_profile()
     {
         config(['boilerplate.access.user.change_email' => false]);
@@ -65,7 +65,7 @@ class UserAccountTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function a_user_can_update_their_email_address()
     {
         config(['boilerplate.access.user.change_email' => true]);

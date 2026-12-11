@@ -9,50 +9,50 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^7.4|^8.0",
-        "arcanedev/log-viewer": "8.x",
-        "barryvdh/laravel-dompdf": "^2.2",
-        "darkghosthunter/laraguard": "^3.0",
-        "fruitcake/laravel-cors": "^2.0",
-        "google/cloud-vision": "^1.9",
-        "grafite/forms": "^6.26",
-        "guzzlehttp/guzzle": "^7.0.1",
+        "php": "^8.4",
+        "barryvdh/laravel-dompdf": "^3.1",
+        "google/cloud-vision": "^2.4",
+        "grafite/forms": "^8.2",
+        "guzzlehttp/guzzle": "^7.9",
         "harvesthq/chosen": "^1.8",
-        "jamesmills/laravel-timezone": "^1.9",
-        "lab404/laravel-impersonate": "^1.6",
-        "langleyfoxall/laravel-nist-password-rules": "^4.1",
-        "laravel-json-api/laravel": "^2.6",
-        "laravel/framework": "^8.54",
-        "laravel/sanctum": "^2.15",
-        "laravel/socialite": "^5.0",
-        "laravel/tinker": "^2.5",
-        "laravel/ui": "^3.0",
-        "livewire/livewire": "^2.6",
-        "luecano/numero-a-letras": "^3.0",
-        "maatwebsite/excel": "^3.1",
-        "rappasoft/laravel-livewire-tables": "^2.0",
-        "rappasoft/lockout": "^3.0",
-        "realrashid/sweet-alert": "^7.1",
-        "spatie/laravel-activitylog": "^3.14",
-        "spatie/laravel-permission": "^3.11",
-        "spatie/laravel-searchable": "^1.11",
-        "tabuna/breadcrumbs": "^2.2",
-        "tymon/jwt-auth": "^1.0"
+        "lab404/laravel-impersonate": "^1.7.8",
+        "laragear/two-factor": "^4.1",
+        "laravel-json-api/laravel": "^5.3",
+        "laravel/framework": "^13.46",
+        "laravel/sanctum": "^4.5",
+        "laravel/socialite": "^5.33",
+        "laravel/tinker": "^3.2",
+        "laravel/ui": "^4.6",
+        "livewire/livewire": "^4.4",
+        "luecano/numero-a-letras": "^4.1",
+        "maatwebsite/excel": "^4.0",
+        "opcodesio/log-viewer": "^3.24",
+        "rappasoft/laravel-livewire-tables": "^3.10",
+        "rappasoft/lockout": "^6.1",
+        "realrashid/sweet-alert": "^8.0",
+        "spatie/laravel-activitylog": "^5.1",
+        "spatie/laravel-permission": "^8.6",
+        "spatie/laravel-searchable": "^1.13",
+        "tabuna/breadcrumbs": "^5.0",
+        "tymon/jwt-auth": "^2.3"
     },
     "require-dev": {
-        "barryvdh/laravel-debugbar": "^3.2",
-        "barryvdh/laravel-ide-helper": "^2.6",
-        "brianium/paratest": "^6.2",
-        "facade/ignition": "^2.5",
-        "fakerphp/faker": "^1.9.1",
-        "friendsofphp/php-cs-fixer": "^2.16",
+        "barryvdh/laravel-debugbar": "^4.4",
+        "barryvdh/laravel-ide-helper": "^3.8",
+        "brianium/paratest": "^7.31",
+        "driftingly/rector-laravel": "^2.0",
+        "fakerphp/faker": "^1.24",
+        "friendsofphp/php-cs-fixer": "^3.95",
         "jeroenzwart/laravel-csv-seeder": "^1.6",
-        "laravel/dusk": "^6.25",
-        "laravel/sail": "^1.0.1",
-        "mockery/mockery": "^1.4.2",
-        "nunomaduro/collision": "^5.0",
-        "phpunit/phpunit": "^9.3.3",
-        "roave/security-advisories": "dev-master"
+        "larastan/larastan": "^3.16",
+        "laravel/dusk": "^8.9",
+        "laravel/sail": "^1.72",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.9",
+        "phpunit/phpunit": "^13.5",
+        "rector/rector": "^2.0",
+        "roave/security-advisories": "dev-latest",
+        "spatie/laravel-ignition": "^2.13"
     },
     "autoload": {
         "psr-4": {
@@ -61,16 +61,16 @@
             "Database\\Seeders\\": "database/seeders/"
         },
         "files": [
-			"app/Helpers/helpers.php"
-		]
+            "app/Helpers/helpers.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
             "Tests\\": "tests/"
         },
         "files": [
-			"app/Helpers/helpers.php"
-		]
+            "app/Helpers/helpers.php"
+        ]
     },
     "scripts": {
         "post-autoload-dump": [
@@ -78,9 +78,7 @@
             "@php artisan package:discover --ansi"
         ],
         "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi",
-            "@php artisan ide-helper:generate",
-            "@php artisan ide-helper:meta"
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""

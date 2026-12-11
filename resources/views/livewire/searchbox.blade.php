@@ -38,7 +38,7 @@
     </style>
 
     <div class="search-box">
-        <input type='text' wire:model="search" wire:keyup="searchResult">
+        <input type='text' wire:model.live="search" wire:keyup="searchResult">
 
         <!-- Search result list -->
         @if($showdiv)
