@@ -39,12 +39,15 @@ Route::post('/api-login', [ApiAuthController::class, 'login']);
 Route::middleware('auth:sanctum')->get('/asistencias', [AsistenciaController::class, 'index']);
 Route::middleware('auth:sanctum')->post('/asistencias/confirmar', [AsistenciaController::class, 'confirmar']);
 
+// Requiere token de /api/api-login (Sanctum) o de /api/auth/login (JWT).
 JsonApiRoute::server('v1')
+->middleware('auth:sanctum,api')
 ->prefix('v1')
 ->namespace('App\Http\Controllers\Api\V1')
 ->resources(function ($server) {
 
     $server->resource('ubigeos')
-        ->parameter('id');
+        ->parameter('id')
+        ->readOnly();
 
 });

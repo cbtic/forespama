@@ -109,10 +109,12 @@ Corregidos en esta rama:
   Se corrigió el namespace sin cambiar URLs ni nombres. Sus métodos (`index`, `show`, `store`, ...)
   siguen sin existir, así que esas URLs dan error 500 igual que antes. Se quitaron las 6 rutas `tienda.*`
   de `routes/web.php`, que apuntaban a un `TiendaController` inexistente y nadie usaba (ahora dan 404).
+- `api/v1/ubigeos` (JSON:API) respondía 401 siempre: no había `UbigeoPolicy` y la ruta no autenticaba.
+  Ahora exige token (Sanctum de `/api/api-login` o JWT de `/api/auth/login`), es de solo lectura
+  (`GET api/v1/ubigeos` y `GET api/v1/ubigeos/{id}`) y cualquier usuario autenticado puede consultarla.
 
 Siguen pendientes:
 
-- `api/v1/ubigeos` (JSON:API) responde 401 incluso con token.
 - Las migraciones no se pueden ejecutar desde una base vacía (columna `id_tienda` duplicada,
   `pronto_pagos.periodo`), por eso los tests necesitan `database/schema/pgsql-schema.sql`.
 - Los filtros de estado, tipo, activo y verificado de las tablas Livewire están en `query()`, que
