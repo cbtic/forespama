@@ -3216,7 +3216,6 @@ class ComprobanteController extends Controller
             $facturaLog->info('FacturaLog', $log);
 		}
 		print_r($results."<br>"); 
-        curl_close($chbuild);
 
         
 		//$results = substr($results,strpos($results,'{'),strlen($results));
@@ -3570,7 +3569,6 @@ class ComprobanteController extends Controller
             $facturaLog->info('FacturaLog', $log);
 		}
 		print_r($results); 
-        curl_close($chbuild);
 
         
 		//$results = substr($results,strpos($results,'{'),strlen($results));
@@ -4296,7 +4294,6 @@ class ComprobanteController extends Controller
 		}
 		//print_r($results);
         print_r($results."<br>"); 
-        curl_close($chbuild);
 
 		//$results = substr($results,strpos($results,'{'),strlen($results));
         $results = substr($results,strpos($results,'{'),strlen($results));
@@ -5524,7 +5521,8 @@ class ComprobanteController extends Controller
 
         $formatter = new NumeroALetras();
 
-        $totalLetras = strtoupper($formatter->toWords($entero));
+        // numero-a-letras v4 escribe "MILLÓN"; se mantiene "MILLON" como en la v3 y en los comprobantes ya emitidos.
+        $totalLetras = str_replace('MILLÓN', 'MILLON', strtoupper($formatter->toWords($entero)));
         
         $totalEnLetras = $totalLetras . ' CON ' . $decimalTexto . '/100 SOLES';
 

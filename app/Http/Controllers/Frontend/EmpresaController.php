@@ -243,7 +243,7 @@ class EmpresaController extends Controller
                 if ($request->empresa_particular == 'particular') {  
 					
 					if (count($result_persona) == 0) {
-						$arr = array('numero_ruc_dni' => $data_empresa["numero_ruc_dni"], 'nueva' => $persona_o_empresa[$request->empresa_particular], 'msg' => 'La '.$persona_o_empresa[$request->empresa_particular].' no se encuentra registrada en el sistema o no tiene afiliacion, la persona no puede registrar servicios.', 'status' => false);
+						$arr = array('numero_ruc_dni' => $data_empresa["numero_ruc_dni"], 'nueva' => $persona_o_empresa[$request->empresa_particular ?? ''], 'msg' => 'La '.$persona_o_empresa[$request->empresa_particular ?? ''].' no se encuentra registrada en el sistema o no tiene afiliacion, la persona no puede registrar servicios.', 'status' => false);
 					}else{
 						$arr = array('nombre_completo' => $result_persona[0]["apellido_paterno"].' '.$result_persona[0]["apellido_materno"].', '.$result_persona[0]["nombres"], 'numero_documento' => $result_persona[0]["numero_documento"],'persona_id' => $result_persona[0]["id"],'ubicacion_id' => $ubicacion_id, 'email' => $result_persona[0]["email"], 'flag_negativo' => $result_persona[0]["flag_negativo"], 'msg' => 'Encontramos '.(count($result_empresa)+count($result_persona)).' ocurrencias!', 'status' => true);
 					}
@@ -251,7 +251,7 @@ class EmpresaController extends Controller
                 } else {
 					
 					if (count($result_empresa) == 0) {
-						$arr = array('numero_ruc_dni' => $data_empresa["numero_ruc_dni"], 'nueva' => $persona_o_empresa[$request->empresa_particular], 'msg' => 'La '.$persona_o_empresa[$request->empresa_particular].' no se encuentra registrada en el sistema.', 'status' => false);
+						$arr = array('numero_ruc_dni' => $data_empresa["numero_ruc_dni"], 'nueva' => $persona_o_empresa[$request->empresa_particular ?? ''], 'msg' => 'La '.$persona_o_empresa[$request->empresa_particular ?? ''].' no se encuentra registrada en el sistema.', 'status' => false);
 					}else{
 						$arr = array('razon_social' => $result_empresa[0]["razon_social"], 'nombre_comercial' => $result_empresa[0]["nombre_comercial"], 'nombre_comercial' => $result_empresa[0]["nombre_comercial"], 'direccion' => $result_empresa[0]["direccion"], 'email' => $result_empresa[0]["email"], 'ruc' => $result_empresa[0]["ruc"], 'persona_id' => 0,'empresa_id' => $empresa_id,  'msg' => 'Encontramos '.(count($result_empresa)+count($result_persona)).' ocurrencias!', 'status' => true);
 					}
@@ -400,7 +400,6 @@ class EmpresaController extends Controller
 
         $response = curl_exec($curl);
 
-        curl_close($curl);
         return $response;
 
     }

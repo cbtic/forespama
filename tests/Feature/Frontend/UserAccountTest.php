@@ -55,7 +55,7 @@ class UserAccountTest extends TestCase
         $response = $this->actingAs($user)
             ->patch('/profile/update', [
                 'name' => 'John Doe',
-            ])->assertRedirect('/account?#information');
+            ])->assertRedirect('/account#information');
 
         $response->assertSessionHas('flash_success', __('Profile successfully updated.'));
 

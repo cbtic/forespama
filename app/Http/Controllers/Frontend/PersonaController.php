@@ -456,7 +456,6 @@ class PersonaController extends Controller
 
         $response = curl_exec($curl);
 
-        curl_close($curl);
         echo $response;
     }
 
@@ -608,12 +607,11 @@ class PersonaController extends Controller
         $result = curl_exec($ch);
 
         //close connection
-        curl_close($ch);
 
         return $result;
     }
 
-    public function zkteco_api($punto_acceso = 'Conectar', $Pin, $CardNo, $verbo = 'GET', $token) {
+    public function zkteco_api($punto_acceso, $Pin, $CardNo, $verbo, $token) {
 
         // Llamando al token antes de cada Accion:
         $token = str_replace('"','',$this->zkteco_api_token());
@@ -679,7 +677,6 @@ class PersonaController extends Controller
         $result = curl_exec($ch);
 
         //close connection
-        curl_close($ch);
 
         return $result;
      }

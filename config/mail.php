@@ -92,7 +92,10 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
+        // Symfony Mailer (Laravel 9+) no envía correos sin remitente. Si MAIL_FROM_ADDRESS está vacío o es "null",
+        // se usa MAIL_USERNAME cuando es un email. Configure MAIL_FROM_ADDRESS en cada servidor.
+        'address' => env('MAIL_FROM_ADDRESS')
+            ?: (filter_var(env('MAIL_USERNAME'), FILTER_VALIDATE_EMAIL) ? env('MAIL_USERNAME') : 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 

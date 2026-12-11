@@ -449,7 +449,7 @@ function obtenerDistritoContacto_(callback){
                                             <option value="">--Seleccionar--</option>
                                             <?php
                                             foreach ($departamento as $row) {?>
-                                            <option value="<?php echo $row->id_departamento?>" <?php if($row->id_departamento==substr($tienda->id_ubigeo,0,2))echo "selected='selected'"?>><?php echo $row->desc_ubigeo ?></option>
+                                            <option value="<?php echo $row->id_departamento?>" <?php if($row->id_departamento==substr($tienda->id_ubigeo ?? '',0,2))echo "selected='selected'"?>><?php echo $row->desc_ubigeo ?></option>
                                             <?php 
                                             }
                                             }else{?>

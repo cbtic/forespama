@@ -20,7 +20,11 @@ Rama `upgrade/laravel-13`. Antes: Laravel 8.83 sobre PHP 7.4 y PostgreSQL 9.6.
    - Los nombres antiguos (`CACHE_DRIVER`, `FILESYSTEM_DRIVER`, `BROADCAST_DRIVER`) siguen
      funcionando; los nuevos son `CACHE_STORE`, `FILESYSTEM_DISK` y `BROADCAST_CONNECTION`.
 3. `php artisan migrate --force`: agrega dos columnas a `activity_log` (`event` y
-   `attribute_changes`) que pide spatie/laravel-activitylog v5. No borra datos.
+   `attribute_changes`, para spatie/laravel-activitylog v5) y `expires_at` a `personal_access_tokens`
+   (Sanctum 3+; sin ella `/api/api-login` falla con error 500). No borra datos.
+   - `MAIL_FROM_ADDRESS` debe tener un email válido. Symfony Mailer no envía correos sin remitente
+     (SwiftMailer sí lo hacía); si está vacío o es `null`, se usa `MAIL_USERNAME` cuando es un email
+     y, si no, `hello@example.com`.
 4. `npm ci && npm run prod`. `public/css` no está versionado, así que hay que compilarlo en el servidor.
 5. `php artisan optimize:clear` y `php artisan permission:cache-reset` (la caché de
    spatie/permission cambió de formato), y después `php artisan config:cache` y `php artisan view:cache`.
@@ -58,6 +62,17 @@ Rama `upgrade/laravel-13`. Antes: Laravel 8.83 sobre PHP 7.4 y PostgreSQL 9.6.
 - **Expiración de contraseñas**: `PasswordExpires` calculaba días negativos con Carbon 3 y
   nunca expiraba. Corregido.
 
+- **Breadcrumbs** (tabuna/breadcrumbs 5): `$trail->parent()` pasa los parámetros por nombre.
+  Las páginas de editar usuario y cambiar su contraseña daban error 500; ahora se llama
+  `parent('admin.auth.user.show', user: $user)`.
+- **Anclas en redirecciones**: `route('frontend.user.account', ['#password'])` producía
+  `/account?%23password` y no se abría la pestaña. Ahora se usa `route(...).'#password'`.
+- **numero-a-letras 4** escribe "MILLÓN"; el monto en letras de los comprobantes se mantiene
+  como "MILLON" (igual que en la v3). Las 3.052 cantidades probadas coinciden con master.
+- **Deprecaciones de PHP 8.5/8.6** corregidas: `null` en `addslashes()`/`substr()` en 28 vistas,
+  `curl_close()` (sin efecto desde PHP 8.0), índice `null` en `EmpresaController`, `deg2rad(null)`
+  en `PromotorController` y un parámetro opcional antes de obligatorios en `PersonaController::zkteco_api`.
+
 Las dos primeras son capas de compatibilidad. Se pueden retirar cuando el código devuelva
 respuestas (`return response()->json(...)`) y trabaje con números nativos.
 
@@ -71,8 +86,38 @@ respuestas (`return response()->json(...)`) y trabaje con números nativos.
 - Revisión en navegador: login, panel, tablas Livewire (búsqueda y orden), listados AJAX,
   exportación a Excel (comparada celda por celda con master), PDF y visor de logs.
 
+- Rutas de escritura: 160 rutas POST/PUT/PATCH/DELETE ejecutadas en ambas versiones sobre copias
+  de la BD. Ninguna regresión, y las 166 tablas quedan iguales después (salvo `migrations`).
+- Comandos programados (`CambiarVigencia*`, `comprometerStockTotal`, `inhabilitarModificacion`):
+  mismo resultado y mismos datos en master y en la rama.
+- Flujos en vivo: login, login fallido, impersonar, logout, recuperar contraseña, JWT
+  (`api/auth/me|refresh|logout`), Sanctum (`api-login`, `asistencias`).
+- PHPUnit (112 tests, sobre PostgreSQL con el esquema real): 52 pasan en master y los mismos 52 en la rama;
+  los demás fallan igual en las dos (factories que no existen).
+- 350 páginas con IDs reales (1 y 10) y las 104 páginas del menú en navegador, sin errores de JavaScript
+  nuevos. `route:cache`, `config:cache`, `event:cache` y `view:cache` funcionan.
+- Registro de deprecaciones activo durante las 638 rutas de lectura: ninguna en el código de la app.
+
+## Problemas que ya existían en master (no son de la migración)
+
+- `api/auth/login` (JWT) da error 500: `AuthController` usa `auth()` (guard web) en vez de `auth('api')`.
+- `api/v1/ubigeos` (JSON:API) responde 401 incluso con token.
+- Las migraciones no se pueden ejecutar desde una base vacía (columna `id_tienda` duplicada,
+  `pronto_pagos.periodo`), por eso los tests necesitan `database/schema/pgsql-schema.sql`.
+- Los filtros de estado, tipo, activo y verificado de las tablas Livewire están en `query()`, que
+  rappasoft nunca llama (ni en v2 ni en v3).
+- `php artisan route:list` falla en Laravel 13 porque `routes/frontend/home.php` declara rutas
+  `anaqueles.*` hacia `App\Http\Controllers\AnaquelesController`, que no existe (el controlador
+  está en `Frontend\` y esos métodos están comentados). `route:cache` sí funciona.
+- Modelos que el código usa y no existen (`Agremiado`, `Beneficiario`, `UserUbicacione`, ...).
+
+## Riesgos residuales
+
+- `round()`, `abs()`, `floor()` y `ceil()` lanzan `TypeError` en PHP 8 si reciben texto no numérico
+  (por ejemplo `"1,234.50"`); PHP 7.4 devolvía 0 o el número inicial. Hay 76 llamadas con datos del request.
+- Con PostgreSQL 18, las filas con el mismo valor en el `ORDER BY` pueden salir en otro orden.
+
 ## No cubierto por las pruebas automáticas
 
-- Rutas que escriben datos (POST/PUT/DELETE de guardado) y las que llaman servicios externos
-  (SUNAT, Starsoft, correo, Google Vision, RENIEC). Hay que probarlas manualmente en un entorno de prueba.
-- La suite PHPUnit (`tests/`) usa SQLite en memoria; necesita la extensión `pdo_sqlite` para correr.
+- Las rutas que llaman servicios externos (SUNAT, Starsoft, envío real de correo, Google Vision,
+  RENIEC, ZKTeco) y la subida de archivos. Hay que probarlas manualmente en un entorno de prueba.

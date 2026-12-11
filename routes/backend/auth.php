@@ -43,7 +43,7 @@ Route::group([
                 Route::get('edit', [UserController::class, 'edit'])
                     ->name('edit')
                     ->breadcrumbs(function (Trail $trail, User $user) {
-                        $trail->parent('admin.auth.user.show', $user)
+                        $trail->parent('admin.auth.user.show', user: $user)
                             ->push(__('Edit'), route('admin.auth.user.edit', $user));
                     });
 
@@ -98,7 +98,7 @@ Route::group([
                     ->name('change-password')
                     ->middleware('permission:admin.access.user.change-password')
                     ->breadcrumbs(function (Trail $trail, User $user) {
-                        $trail->parent('admin.auth.user.show', $user)
+                        $trail->parent('admin.auth.user.show', user: $user)
                             ->push(__('Change Password'), route('admin.auth.user.change-password', $user));
                     });
 
