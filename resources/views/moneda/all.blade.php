@@ -97,5 +97,6 @@
 </div>
 
 @push('after-scripts')
+<script src="{{ asset('js/general.js') }}"></script>
 <script src="{{ asset('js/moneda/moneda.js') }}"></script>
 @endpush

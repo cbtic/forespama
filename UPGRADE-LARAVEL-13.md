@@ -115,6 +115,8 @@ Corregidos en esta rama:
 - Finger Joint Proceso se quedaba en "Procesando": `sp_listar_finger_joint_proceso_paginado` no
   existía en ninguna base ni en el repositorio (llegó con el commit `72aa366e`). Ahora está en
   `database/procedures/` con la firma que ya usa el controlador; hay que crearla en cada base.
+- Moneda (`/moneda/all`) no listaba: faltaba `sp_listar_moneda_paginado` (ahora en `database/procedures/`)
+  y la vista no cargaba `js/general.js`, donde están `datatablenew()`, `modal()` y `eliminar()`.
 
 Siguen pendientes:
 
@@ -123,12 +125,18 @@ Siguen pendientes:
 - Los filtros de estado, tipo, activo y verificado de las tablas Livewire están en `query()`, que
   rappasoft nunca llama (ni en v2 ni en v3).
 - Modelos que el código usa y no existen (`Agremiado`, `Beneficiario`, `UserUbicacione`, ...).
-- Procedimientos que el código llama y no existen en ninguna base ni en el repositorio. Listados con
-  pantalla: `sp_listar_area_paginado`, `sp_listar_moneda_paginado` (AreaController),
-  `sp_listar_comprobante_cuota_pago_paginado`, `sp_listar_liquidacion_caja_paginado` y
-  `sp_listar_parametro_validacion_paginado`. Sin uso o heredados de otro sistema: `sp_crud_factura`,
-  `sp_crud_guia`, `sp_crud_comprobante`, `sp_crud_caja_ingreso`, `sp_crud_automatico_*`, `sp_listar_prontopago_paginado`,
-  `sp_listar_plan_contable_paginado`, `sp_lista_deuda_pendiente`, entre otros.
+- Procedimientos que el código llama y no existen en ninguna base ni en el repositorio. Ninguno tiene
+  una pantalla que funcione aunque se cree el procedimiento:
+  - `sp_listar_area_paginado`: no existe la tabla `areas` (pantalla generada sin terminar).
+  - `sp_listar_comprobante_cuota_pago_paginado`: nada llama a `comprobante/listar_credito_pago` y falta
+    la vista `frontend.comprobante.modal_credito_pago`. La versión de sigcap usa columnas que aquí no existen.
+  - `sp_listar_liquidacion_caja_paginado`: la pantalla carga `js/liquidacionCajaLista.js`, que no existe.
+  - `sp_listar_parametro_validacion_paginado`: sin ruta, y el modelo `ParametroValidacion` no existe.
+  - Sin uso o heredados de otro sistema: `sp_crud_factura`, `sp_crud_guia`, `sp_crud_comprobante`,
+    `sp_crud_caja_ingreso`, `sp_crud_automatico_*`, `sp_listar_prontopago_paginado`,
+    `sp_listar_plan_contable_paginado`, `sp_lista_deuda_pendiente`, entre otros.
+- Las rutas `/area/*` y `/moneda/*` de `routes/web.php` no exigen sesión: cualquiera puede crear o
+  modificar monedas con `/moneda/send`.
 
 ## Riesgos residuales
 
