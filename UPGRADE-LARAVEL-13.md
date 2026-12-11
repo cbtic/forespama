@@ -112,6 +112,9 @@ Corregidos en esta rama:
 - `api/v1/ubigeos` (JSON:API) respondía 401 siempre: no había `UbigeoPolicy` y la ruta no autenticaba.
   Ahora exige token (Sanctum de `/api/api-login` o JWT de `/api/auth/login`), es de solo lectura
   (`GET api/v1/ubigeos` y `GET api/v1/ubigeos/{id}`) y cualquier usuario autenticado puede consultarla.
+- Finger Joint Proceso se quedaba en "Procesando": `sp_listar_finger_joint_proceso_paginado` no
+  existía en ninguna base ni en el repositorio (llegó con el commit `72aa366e`). Ahora está en
+  `database/procedures/` con la firma que ya usa el controlador; hay que crearla en cada base.
 
 Siguen pendientes:
 
@@ -120,6 +123,12 @@ Siguen pendientes:
 - Los filtros de estado, tipo, activo y verificado de las tablas Livewire están en `query()`, que
   rappasoft nunca llama (ni en v2 ni en v3).
 - Modelos que el código usa y no existen (`Agremiado`, `Beneficiario`, `UserUbicacione`, ...).
+- Procedimientos que el código llama y no existen en ninguna base ni en el repositorio. Listados con
+  pantalla: `sp_listar_area_paginado`, `sp_listar_moneda_paginado` (AreaController),
+  `sp_listar_comprobante_cuota_pago_paginado`, `sp_listar_liquidacion_caja_paginado` y
+  `sp_listar_parametro_validacion_paginado`. Sin uso o heredados de otro sistema: `sp_crud_factura`,
+  `sp_crud_guia`, `sp_crud_comprobante`, `sp_crud_caja_ingreso`, `sp_crud_automatico_*`, `sp_listar_prontopago_paginado`,
+  `sp_listar_plan_contable_paginado`, `sp_lista_deuda_pendiente`, entre otros.
 
 ## Riesgos residuales
 
