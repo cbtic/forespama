@@ -232,29 +232,29 @@ Route::patch('tablamaestras/{tablamaestras}', 'App\Http\Controllers\TablaMaestra
 Route::delete('tablamaestras/{tablamaestras}', 'App\Http\Controllers\TablaMaestraController@destroy')->name('tablamaestras.destroy');
 Route::get('tablamaestras/{tablamaestras}/edit', 'App\Http\Controllers\TablaMaestraController@edit')->name('tablamaestras.edit');
 
-Route::get('anaqueles', 'App\Http\Controllers\AnaquelesController@index')->name('anaqueles.index');
-Route::post('anaqueles', 'App\Http\Controllers\AnaquelesController@store')->name('anaqueles.store');
-Route::get('anaqueles/create', 'App\Http\Controllers\AnaquelesController@create')->name('anaqueles.create');
-Route::get('anaqueles/{anaqueles}', 'App\Http\Controllers\AnaquelesController@show')->name('anaqueles.show');
-Route::put('anaqueles/{anaqueles}', 'App\Http\Controllers\AnaquelesController@update')->name('anaqueles.update');
-Route::delete('anaqueles/{anaqueles}', 'App\Http\Controllers\AnaquelesController@destroy')->name('anaqueles.destroy');
-Route::get('anaqueles/{anaqueles}/edit', 'App\Http\Controllers\AnaquelesController@edit')->name('anaqueles.edit');
+Route::get('anaqueles', 'App\Http\Controllers\Frontend\AnaquelesController@index')->name('anaqueles.index');
+Route::post('anaqueles', 'App\Http\Controllers\Frontend\AnaquelesController@store')->name('anaqueles.store');
+Route::get('anaqueles/create', 'App\Http\Controllers\Frontend\AnaquelesController@create')->name('anaqueles.create');
+Route::get('anaqueles/{anaqueles}', 'App\Http\Controllers\Frontend\AnaquelesController@show')->name('anaqueles.show');
+Route::put('anaqueles/{anaqueles}', 'App\Http\Controllers\Frontend\AnaquelesController@update')->name('anaqueles.update');
+Route::delete('anaqueles/{anaqueles}', 'App\Http\Controllers\Frontend\AnaquelesController@destroy')->name('anaqueles.destroy');
+Route::get('anaqueles/{anaqueles}/edit', 'App\Http\Controllers\Frontend\AnaquelesController@edit')->name('anaqueles.edit');
 
-/*Route::get('almacenes', 'App\Http\Controllers\AlmacenesController@index')->name('almacenes.index');
-Route::post('almacenes', 'App\Http\Controllers\AlmacenesController@store')->name('almacenes.store');
-Route::get('almacenes/create', 'App\Http\Controllers\AlmacenesController@create')->name('almacenes.create');
-Route::get('almacenes/{almacenes}', 'App\Http\Controllers\AlmacenesController@show')->name('almacenes.show');
-Route::put('almacenes/{almacenes}', 'App\Http\Controllers\AlmacenesController@update')->name('almacenes.update');
-Route::delete('almacenes/{almacenes}', 'App\Http\Controllers\AlmacenesController@destroy')->name('almacenes.destroy');
-Route::get('almacenes/{almacenes}/edit', 'App\Http\Controllers\AlmacenesController@edit')->name('almacenes.edit');
+/*Route::get('almacenes', 'App\Http\Controllers\Frontend\AlmacenesController@index')->name('almacenes.index');
+Route::post('almacenes', 'App\Http\Controllers\Frontend\AlmacenesController@store')->name('almacenes.store');
+Route::get('almacenes/create', 'App\Http\Controllers\Frontend\AlmacenesController@create')->name('almacenes.create');
+Route::get('almacenes/{almacenes}', 'App\Http\Controllers\Frontend\AlmacenesController@show')->name('almacenes.show');
+Route::put('almacenes/{almacenes}', 'App\Http\Controllers\Frontend\AlmacenesController@update')->name('almacenes.update');
+Route::delete('almacenes/{almacenes}', 'App\Http\Controllers\Frontend\AlmacenesController@destroy')->name('almacenes.destroy');
+Route::get('almacenes/{almacenes}/edit', 'App\Http\Controllers\Frontend\AlmacenesController@edit')->name('almacenes.edit');
 */
-Route::get('secciones', 'App\Http\Controllers\SeccionesController@index')->name('secciones.index');
-Route::post('secciones', 'App\Http\Controllers\SeccionesController@store')->name('secciones.store');
-Route::get('secciones/create', 'App\Http\Controllers\SeccionesController@create')->name('secciones.create');
-Route::get('secciones/{secciones}', 'App\Http\Controllers\SeccionesController@show')->name('secciones.show');
-Route::put('secciones/{secciones}', 'App\Http\Controllers\SeccionesController@update')->name('secciones.update');
-Route::delete('secciones/{secciones}', 'App\Http\Controllers\SeccionesController@destroy')->name('secciones.destroy');
-Route::get('secciones/{secciones}/edit', 'App\Http\Controllers\SeccionesController@edit')->name('secciones.edit');
+Route::get('secciones', 'App\Http\Controllers\Frontend\SeccionesController@index')->name('secciones.index');
+Route::post('secciones', 'App\Http\Controllers\Frontend\SeccionesController@store')->name('secciones.store');
+Route::get('secciones/create', 'App\Http\Controllers\Frontend\SeccionesController@create')->name('secciones.create');
+Route::get('secciones/{secciones}', 'App\Http\Controllers\Frontend\SeccionesController@show')->name('secciones.show');
+Route::put('secciones/{secciones}', 'App\Http\Controllers\Frontend\SeccionesController@update')->name('secciones.update');
+Route::delete('secciones/{secciones}', 'App\Http\Controllers\Frontend\SeccionesController@destroy')->name('secciones.destroy');
+Route::get('secciones/{secciones}/edit', 'App\Http\Controllers\Frontend\SeccionesController@edit')->name('secciones.edit');
 
 Route::get('productos/create_mantenimiento_precio_productos', [ProductosController::class, 'create_mantenimiento_precio_productos'])->name('productos.create_mantenimiento_precio_productos');
 Route::post('productos/listar_mantenimiento_precio_producto_ajax', [ProductosController::class, 'listar_mantenimiento_precio_producto_ajax'])->name('productos.listar_mantenimiento_precio_producto_ajax');
@@ -274,14 +274,14 @@ Route::get('productos/create_reporte_productos', [ProductosController::class, 'c
 Route::post('productos/listar_reporte_productos_ajax', [ProductosController::class, 'listar_reporte_productos_ajax'])->name('productos.listar_reporte_productos_ajax');
 Route::get('productos/exportar_reporte_productos/{codigo}/{denominacion}', [ProductosController::class, 'exportar_reporte_productos'])->name('productos.exportar_reporte_productos');
 
-Route::get('productos', 'App\Http\Controllers\ProductosController@index')->name('productos.index');
-Route::post('productos', 'App\Http\Controllers\ProductosController@store')->name('productos.store');
-Route::get('productos/create', 'App\Http\Controllers\ProductosController@create')->name('productos.create');
-Route::get('productos/modal_create', 'App\Http\Controllers\ProductosController@modal_create')->name('productos.modal_create');
-Route::get('productos/{productos}', 'App\Http\Controllers\ProductosController@show')->name('productos.show');
-Route::put('productos/{productos}', 'App\Http\Controllers\ProductosController@update')->name('productos.update');
-Route::delete('productos/{productos}', 'App\Http\Controllers\ProductosController@destroy')->name('productos.destroy');
-Route::get('productos/{productos}/edit', 'App\Http\Controllers\ProductosController@edit')->name('productos.edit');
+Route::get('productos', 'App\Http\Controllers\Frontend\ProductosController@index')->name('productos.index');
+Route::post('productos', 'App\Http\Controllers\Frontend\ProductosController@store')->name('productos.store');
+Route::get('productos/create', 'App\Http\Controllers\Frontend\ProductosController@create')->name('productos.create');
+Route::get('productos/modal_create', 'App\Http\Controllers\Frontend\ProductosController@modal_create')->name('productos.modal_create');
+Route::get('productos/{productos}', 'App\Http\Controllers\Frontend\ProductosController@show')->name('productos.show');
+Route::put('productos/{productos}', 'App\Http\Controllers\Frontend\ProductosController@update')->name('productos.update');
+Route::delete('productos/{productos}', 'App\Http\Controllers\Frontend\ProductosController@destroy')->name('productos.destroy');
+Route::get('productos/{productos}/edit', 'App\Http\Controllers\Frontend\ProductosController@edit')->name('productos.edit');
 
 Route::get('ingreso/create', [IngresoController::class, 'create'])->name('ingreso.create');
 Route::get('ingreso/obtener_valorizacion/{tipo_documento}/{id_persona}', [IngresoController::class, 'obtener_valorizacion'])->name('ingreso.obtener_valorizacion')->where('tipo_documento', '(.*)');
@@ -374,26 +374,26 @@ Route::get('comprobante/obtener_representante/{tipo_documento}/{numero_documento
 Route::get('comprobante/obtiene_orden_compra/{id}', [ComprobanteController::class, 'obtiene_orden_compra'])->name('comprobante.obtiene_orden_compra');
 
 
-Route::get('lotes', 'App\Http\Controllers\LoteController@index')->name('lotes.index');
-Route::post('lotes', 'App\Http\Controllers\LoteController@store')->name('lotes.store');
-Route::get('lotes/create', 'App\Http\Controllers\LoteController@create')->name('lotes.create');
-Route::get('lotes/modal_create', 'App\Http\Controllers\LoteController@modal_create')->name('lotes.modal_create');
-Route::get('lotes/{lotes}', 'App\Http\Controllers\LoteController@show')->name('lotes.show');
-Route::put('lotes/{lotes}', 'App\Http\Controllers\LoteController@update')->name('lotes.update');
-Route::delete('lotes/{lotes}', 'App\Http\Controllers\LoteController@destroy')->name('lotes.destroy');
-Route::get('lotes/{lotes}/edit', 'App\Http\Controllers\LoteController@edit')->name('lotes.edit');
+Route::get('lotes', 'App\Http\Controllers\Frontend\LoteController@index')->name('lotes.index');
+Route::post('lotes', 'App\Http\Controllers\Frontend\LoteController@store')->name('lotes.store');
+Route::get('lotes/create', 'App\Http\Controllers\Frontend\LoteController@create')->name('lotes.create');
+Route::get('lotes/modal_create', 'App\Http\Controllers\Frontend\LoteController@modal_create')->name('lotes.modal_create');
+Route::get('lotes/{lotes}', 'App\Http\Controllers\Frontend\LoteController@show')->name('lotes.show');
+Route::put('lotes/{lotes}', 'App\Http\Controllers\Frontend\LoteController@update')->name('lotes.update');
+Route::delete('lotes/{lotes}', 'App\Http\Controllers\Frontend\LoteController@destroy')->name('lotes.destroy');
+Route::get('lotes/{lotes}/edit', 'App\Http\Controllers\Frontend\LoteController@edit')->name('lotes.edit');
 
-/*Route::get('entrada_productos', 'App\Http\Controllers\EntradaProductosController@index')->name('entrada_productos.index');
-Route::post('entrada_productos', 'App\Http\Controllers\EntradaProductosController@store')->name('entrada_productos.store');
-Route::get('entrada_productos/create', 'App\Http\Controllers\EntradaProductosController@create')->name('entrada_productos.create');
-Route::get('entrada_productos/{entrada_productos}', 'App\Http\Controllers\EntradaProductosController@show')->name('entrada_productos.show');
-Route::put('entrada_productos/{entrada_productos}', 'App\Http\Controllers\EntradaProductosController@update')->name('entrada_productos.update');
-Route::delete('entrada_productos/{entrada_productos}', 'App\Http\Controllers\EntradaProductosController@destroy')->name('entrada_productos.destroy');
-Route::get('entrada_productos/edit/{entrada_productos}', 'App\Http\Controllers\EntradaProductosController@edit')->name('entrada_productos.edit');
+/*Route::get('entrada_productos', 'App\Http\Controllers\Frontend\EntradaProductosController@index')->name('entrada_productos.index');
+Route::post('entrada_productos', 'App\Http\Controllers\Frontend\EntradaProductosController@store')->name('entrada_productos.store');
+Route::get('entrada_productos/create', 'App\Http\Controllers\Frontend\EntradaProductosController@create')->name('entrada_productos.create');
+Route::get('entrada_productos/{entrada_productos}', 'App\Http\Controllers\Frontend\EntradaProductosController@show')->name('entrada_productos.show');
+Route::put('entrada_productos/{entrada_productos}', 'App\Http\Controllers\Frontend\EntradaProductosController@update')->name('entrada_productos.update');
+Route::delete('entrada_productos/{entrada_productos}', 'App\Http\Controllers\Frontend\EntradaProductosController@destroy')->name('entrada_productos.destroy');
+Route::get('entrada_productos/edit/{entrada_productos}', 'App\Http\Controllers\Frontend\EntradaProductosController@edit')->name('entrada_productos.edit');
 */
-Route::post('entrada_producto_detalles', 'App\Http\Controllers\EntradaProductoDetallesController@store')->name('entrada_producto_detalles.store');
-Route::put('entrada_producto_detalles/{entrada_producto_detalles}', 'App\Http\Controllers\EntradaProductoDetallesController@update')->name('entrada_producto_detalles.update');
-Route::delete('entrada_producto_detalles/{entrada_producto_detalles}', 'App\Http\Controllers\EntradaProductoDetallesController@destroy')->name('entrada_producto_detalles.destroy');
+Route::post('entrada_producto_detalles', 'App\Http\Controllers\Frontend\EntradaProductoDetallesController@store')->name('entrada_producto_detalles.store');
+Route::put('entrada_producto_detalles/{entrada_producto_detalles}', 'App\Http\Controllers\Frontend\EntradaProductoDetallesController@update')->name('entrada_producto_detalles.update');
+Route::delete('entrada_producto_detalles/{entrada_producto_detalles}', 'App\Http\Controllers\Frontend\EntradaProductoDetallesController@destroy')->name('entrada_producto_detalles.destroy');
 
 Route::get('salida_productos', 'App\Http\Controllers\SalidaProductoController@index')->name('salida_productos.index');
 Route::post('salida_productos', 'App\Http\Controllers\SalidaProductoController@store')->name('salida_productos.store');
@@ -420,13 +420,13 @@ Route::get('ubigeo/listar_distritos_ajax/{id_departamento}/{id_provincia}', func
 });
 */
 
-Route::get('kardex', 'App\Http\Controllers\KardexController@index')->name('kardex.index');
-// Route::post('kardex', 'App\Http\Controllers\KardexController@store')->name('kardex.store');
-// Route::get('kardex/create', 'App\Http\Controllers\KardexController@create')->name('kardex.create');
-// Route::get('kardex/{kardex}', 'App\Http\Controllers\KardexController@show')->name('kardex.show');
-// Route::put('kardex/{kardex}', 'App\Http\Controllers\KardexController@update')->name('kardex.update');
-// Route::delete('kardex/{kardex}', 'App\Http\Controllers\KardexController@destroy')->name('kardex.destroy');
-// Route::get('kardex/edit/{kardex}', 'App\Http\Controllers\KardexController@edit')->name('kardex.edit');
+Route::get('kardex', 'App\Http\Controllers\Frontend\KardexController@index')->name('kardex.index');
+// Route::post('kardex', 'App\Http\Controllers\Frontend\KardexController@store')->name('kardex.store');
+// Route::get('kardex/create', 'App\Http\Controllers\Frontend\KardexController@create')->name('kardex.create');
+// Route::get('kardex/{kardex}', 'App\Http\Controllers\Frontend\KardexController@show')->name('kardex.show');
+// Route::put('kardex/{kardex}', 'App\Http\Controllers\Frontend\KardexController@update')->name('kardex.update');
+// Route::delete('kardex/{kardex}', 'App\Http\Controllers\Frontend\KardexController@destroy')->name('kardex.destroy');
+// Route::get('kardex/edit/{kardex}', 'App\Http\Controllers\Frontend\KardexController@edit')->name('kardex.edit');
 
 Route::get('movimientos', 'App\Http\Controllers\MovimientoController@index')->name('movimientos.index');
 

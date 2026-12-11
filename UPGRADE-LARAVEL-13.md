@@ -100,15 +100,23 @@ respuestas (`return response()->json(...)`) y trabaje con números nativos.
 
 ## Problemas que ya existían en master (no son de la migración)
 
-- `api/auth/login` (JWT) da error 500: `AuthController` usa `auth()` (guard web) en vez de `auth('api')`.
+Corregidos en esta rama:
+
+- `api/auth/login` (JWT) daba error 500 porque `AuthController` usaba `auth()` (guard web).
+  Ahora usa `auth('api')`; login, me, refresh y logout funcionan, y el token revocado da 401.
+- `php artisan route:list` fallaba en Laravel 13: 54 rutas de andamiaje en `routes/frontend/home.php`
+  apuntaban a `App\Http\Controllers\XController` (no existen; los controladores están en `Frontend\`).
+  Se corrigió el namespace sin cambiar URLs ni nombres. Sus métodos (`index`, `show`, `store`, ...)
+  siguen sin existir, así que esas URLs dan error 500 igual que antes. Se quitaron las 6 rutas `tienda.*`
+  de `routes/web.php`, que apuntaban a un `TiendaController` inexistente y nadie usaba (ahora dan 404).
+
+Siguen pendientes:
+
 - `api/v1/ubigeos` (JSON:API) responde 401 incluso con token.
 - Las migraciones no se pueden ejecutar desde una base vacía (columna `id_tienda` duplicada,
   `pronto_pagos.periodo`), por eso los tests necesitan `database/schema/pgsql-schema.sql`.
 - Los filtros de estado, tipo, activo y verificado de las tablas Livewire están en `query()`, que
   rappasoft nunca llama (ni en v2 ni en v3).
-- `php artisan route:list` falla en Laravel 13 porque `routes/frontend/home.php` declara rutas
-  `anaqueles.*` hacia `App\Http\Controllers\AnaquelesController`, que no existe (el controlador
-  está en `Frontend\` y esos métodos están comentados). `route:cache` sí funciona.
 - Modelos que el código usa y no existen (`Agremiado`, `Beneficiario`, `UserUbicacione`, ...).
 
 ## Riesgos residuales
