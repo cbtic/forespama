@@ -441,7 +441,7 @@ class OrdenCompraController extends Controller
         }
         
         if($request->tipo_documento == 2 || $request->tipo_documento == 4){
-            if($request->canal == 1 || $request->canal == 2 || $request->canal == 3 || $request->canal == 4 || $request->canal == 5){
+            if($request->canal == 1 || $request->canal == 2 || $request->canal == 3 /*|| $request->canal == 4*/ || $request->canal == 5){
                 //if(!in_array($request->numero_orden_compra_cliente, ['MUESTRA', 'EXHIBICION', 'POSVENTA', 'POSTVENTA', 'FERIA'])) {
                     $autorizacion_orden_compra = new AutorizacionOrdenCompra;
                     $autorizacion_orden_compra->id_orden_compra = $orden_compra->id;

@@ -16,6 +16,7 @@ use App\Models\HornoDetalle;
 use App\Models\Descanso;
 use App\Models\DescansoDetalle;
 use App\Models\Producto;
+use App\Models\ConsultaOxapampaMovimiento;
 use Auth;
 use Carbon\Carbon;
 
@@ -184,6 +185,8 @@ class HornoController extends Controller
 				$horno_detalle->id_usuario_inserta = $id_user;
 				$horno_detalle->save();
 
+				$id_horno_detalle = $horno_detalle->id;
+
 				$array_ingreso_horno_detalle[] = $horno_detalle->id;
 
 				/*$IngresoHornoDetalleAll = HornoDetalle::where('id',$id_ingreso_horno[$index])->where('estado',1)->first();
@@ -275,6 +278,55 @@ class HornoController extends Controller
 				$kardex->id_usuario_inserta = $id_user;
 				$kardex->save();
 
+				$medida_tabla = $medida[$index];
+
+				$medida_partes = explode('X', $medida_tabla);
+
+				$numeros = [];
+
+				foreach ($medida_partes as $parte) {
+					$numeros[] = preg_replace('/[^0-9.]/', '', $parte);
+				}
+
+				$espesor = $numeros[0];
+				$ancho = $numeros[1];
+				$largo = $numeros[2];
+				
+				$espesor_pies = $espesor / 30.48;//4/30.48 = 0.131
+				$ancho_pies = $ancho / 30.48;//13/30.48 = 0.426
+				$largo_pies = $largo * 3.28084;//2.5*3.28084 = 8.202
+
+				$volumen_pies = $espesor_pies * $ancho_pies * $largo_pies;//0.457  PIES TABLARES
+
+				$cantidad_horno_pies = $ingreso_horno_[$index] * $volumen_pies;//120*0.457 = 54.84
+
+        		$idCorte_salida = ConsultaOxapampaMovimiento::where('id_producto', $idProducto)->where('id_almacen', '25')->where('id_tipo_movimiento', 2)->whereDate('fecha', '<=', Carbon::now())->orderBy('fecha', 'desc')->orderBy('id', 'desc')->value('id');
+
+				$saldoBase = $idCorte_salida > 0 ? ConsultaOxapampaMovimiento::where('id', $idCorte_salida)->value('saldos') : 0;
+				$totalSaldosCantidadBase = $idCorte_salida > 0 ? ConsultaOxapampaMovimiento::where('id', $idCorte_salida)->value('total_saldos') : 0;
+
+				//$consulta_oxapampa_movimiento = ConsultaOxapampaMovimiento::where('id_tipo_movimiento','2')->where('id_movimiento',$produccion_acerrado_madera_detalle->id)->where('estado',1)->first();
+				$consulta_oxapampa_movimiento = new ConsultaOxapampaMovimiento;
+				$consulta_oxapampa_movimiento->id_producto = $idProducto;
+				$consulta_oxapampa_movimiento->id_tipo_movimiento = '2';
+				$consulta_oxapampa_movimiento->id_movimiento = $id_ingreso_horno;
+				$consulta_oxapampa_movimiento->entradas = 0;
+				$consulta_oxapampa_movimiento->costo_entradas = 0;//number_format($precio_promedio_final,2);
+				$consulta_oxapampa_movimiento->total_entradas = 0;//$precio_total_final;
+				$consulta_oxapampa_movimiento->salidas = $cantidad_horno_pies;
+				$consulta_oxapampa_movimiento->costo_salidas = 0;
+				$consulta_oxapampa_movimiento->total_salidas = 0;
+				//$consulta_oxapampa_movimiento->saldos = round($saldoBase - $cantidad_horno_pies, 12);
+				$saldoCalculado = round($saldoBase - $cantidad_horno_pies, 12);
+				$consulta_oxapampa_movimiento->saldos = ($saldoCalculado == 0) ? 0 : $saldoCalculado;
+				$consulta_oxapampa_movimiento->costo_saldos = 0;//number_format($precio_promedio_final,2);
+				$consulta_oxapampa_movimiento->total_saldos = 0;//$totalSaldosCantidadBase + $precio_total_final;
+				$consulta_oxapampa_movimiento->id_almacen = '25';
+				$consulta_oxapampa_movimiento->fecha = Carbon::now()->format('Y-m-d');
+				$consulta_oxapampa_movimiento->estado = '1';
+				$consulta_oxapampa_movimiento->id_usuario_inserta = $id_user;
+				$consulta_oxapampa_movimiento->save();
+				
 				/************************************************************************************************************/
 
 				/*************************************iNGRESO TRANSFERENCIA DE TABLAS*****************************************/
@@ -298,10 +350,37 @@ class HornoController extends Controller
 				//$kardex_->id_ingreso_vehiculo_tronco = $id_ingreso_horno;
 				$kardex_->id_tipo_movimiento = 9;
 				$kardex_->id_movimiento = $id_ingreso_horno;
-				$kardex->codigo_movimiento = "";
+				$kardex_->codigo_movimiento = "";
 				//$kardex->fecha = $request->fecha;
 				$kardex_->id_usuario_inserta = $id_user;
 				$kardex_->save();
+
+				$idCorte_ = ConsultaOxapampaMovimiento::where('id_producto', $idProducto)->where('id_almacen', '26')->where('id_tipo_movimiento', 3)->where('id_movimiento', '!=', $id_horno_detalle)->whereDate('fecha', '<=', Carbon::now())->orderBy('fecha', 'desc')->orderBy('id', 'desc')->value('id');
+        
+				$saldoBase = $idCorte_ > 0 ? ConsultaOxapampaMovimiento::where('id', $idCorte_)->value('saldos') : 0;
+				$totalSaldosCantidadBase = $idCorte_ > 0 ? ConsultaOxapampaMovimiento::where('id', $idCorte_)->value('total_saldos') : 0;
+
+				//$consulta_oxapampa_movimiento = ConsultaOxapampaMovimiento::where('id_tipo_movimiento','2')->where('id_movimiento',$produccion_acerrado_madera_detalle->id)->where('estado',1)->first();
+				$consulta_oxapampa_movimiento = new ConsultaOxapampaMovimiento;
+				$consulta_oxapampa_movimiento->id_producto = $idProducto;
+				$consulta_oxapampa_movimiento->id_tipo_movimiento = '3';
+				$consulta_oxapampa_movimiento->id_movimiento = $id_ingreso_horno;
+				$consulta_oxapampa_movimiento->entradas = $cantidad_horno_pies;
+				$consulta_oxapampa_movimiento->costo_entradas = 0;//number_format($precio_promedio_final,2);
+				$consulta_oxapampa_movimiento->total_entradas = 0;//$precio_total_final;
+				$consulta_oxapampa_movimiento->salidas = 0;
+				$consulta_oxapampa_movimiento->costo_salidas = 0;
+				$consulta_oxapampa_movimiento->total_salidas = 0;
+				//$consulta_oxapampa_movimiento->saldos = round($saldoBase + $cantidad_horno_pies, 12);
+				$saldoCalculado = round($saldoBase + $cantidad_horno_pies, 12);
+				$consulta_oxapampa_movimiento->saldos = ($saldoCalculado == 0) ? 0 : $saldoCalculado;
+				$consulta_oxapampa_movimiento->costo_saldos = 0;//number_format($precio_promedio_final,2);
+				$consulta_oxapampa_movimiento->total_saldos = 0;//$totalSaldosCantidadBase + $precio_total_final;
+				$consulta_oxapampa_movimiento->id_almacen = '26';
+				$consulta_oxapampa_movimiento->fecha = Carbon::now()->format('Y-m-d');
+				$consulta_oxapampa_movimiento->estado = '1';
+				$consulta_oxapampa_movimiento->id_usuario_inserta = $id_user;
+				$consulta_oxapampa_movimiento->save();
 
 				/************************************************************************************************************/
 			
@@ -376,6 +455,39 @@ class HornoController extends Controller
 			$descanso_detalle->id_usuario_inserta = $id_user;
 			$descanso_detalle->save();
 
+			$id_descanso_detalle = $descanso_detalle->id;
+
+			//$idCorte_salida = ConsultaOxapampaMovimiento::where('id_producto', $idProducto)->where('id_almacen', '25')->where('id_tipo_movimiento', 2)->whereDate('fecha', '<=', Carbon::now())->orderBy('fecha', 'desc')->orderBy('id', 'desc')->value('id');
+			$idCorte_salida = ConsultaOxapampaMovimiento::where('id_producto', $idProducto)->where('id_tipo_movimiento', '3')->where('id_movimiento', $id_ingreso_horno)->where('estado', 1)->orderBy('fecha', 'desc')->orderBy('id', 'desc')->value('id');
+			//$idCorte_saldos = ConsultaOxapampaMovimiento::where('id_producto', $idProducto)->where('id_tipo_movimiento', '3')->where('id_movimiento', $id_ingreso_horno)->where('estado', 1)->orderBy('fecha', 'desc')->orderBy('id', 'desc')->value('saldos');
+			
+			$consulta_oxapampa_movimientos = ConsultaOxapampaMovimiento::find($idCorte_salida);
+			//dd($id_ingreso_horno)->exit();
+			$saldoBase = $idCorte_salida > 0 ? ConsultaOxapampaMovimiento::where('id', $idCorte_salida)->value('saldos') : 0;
+			//$totalSaldosCantidadBase = $idCorte_salida > 0 ? ConsultaOxapampaMovimiento::where('id', $idCorte_salida)->value('entradas') : 0;
+
+			//$consulta_oxapampa_movimiento = ConsultaOxapampaMovimiento::where('id_tipo_movimiento','2')->where('id_movimiento',$produccion_acerrado_madera_detalle->id)->where('estado',1)->first();
+			$consulta_oxapampa_movimiento = new ConsultaOxapampaMovimiento;
+			$consulta_oxapampa_movimiento->id_producto = $idProducto;
+			$consulta_oxapampa_movimiento->id_tipo_movimiento = '3';
+			$consulta_oxapampa_movimiento->id_movimiento = $id_ingreso_horno;
+			$consulta_oxapampa_movimiento->entradas = 0;
+			$consulta_oxapampa_movimiento->costo_entradas = 0;//number_format($precio_promedio_final,2);
+			$consulta_oxapampa_movimiento->total_entradas = 0;//$precio_total_final;
+			$consulta_oxapampa_movimiento->salidas = $consulta_oxapampa_movimientos->entradas;
+			$consulta_oxapampa_movimiento->costo_salidas = 0;
+			$consulta_oxapampa_movimiento->total_salidas = 0;
+			//$consulta_oxapampa_movimiento->saldos = round($saldoBase - $cantidad_horno_pies, 12);
+			$saldoCalculado = round($saldoBase - $consulta_oxapampa_movimientos->entradas, 12);
+			$consulta_oxapampa_movimiento->saldos = ($saldoCalculado == 0) ? 0 : $saldoCalculado;
+			$consulta_oxapampa_movimiento->costo_saldos = 0;//number_format($precio_promedio_final,2);
+			$consulta_oxapampa_movimiento->total_saldos = 0;//$totalSaldosCantidadBase + $precio_total_final;
+			$consulta_oxapampa_movimiento->id_almacen = '26';
+			$consulta_oxapampa_movimiento->fecha = Carbon::now()->format('Y-m-d');
+			$consulta_oxapampa_movimiento->estado = '1';
+			$consulta_oxapampa_movimiento->id_usuario_inserta = $id_user;
+			$consulta_oxapampa_movimiento->save();
+
 			$idCorte_ = Kardex::where('id_producto', $idProducto)->where('id_almacen_destino', $request->almacen_destino)->whereDate('fecha', '<=', $request->fecha_salida)->orderBy('fecha', 'desc')->orderBy('id', 'desc')->value('id');
 			
 			$saldoBase_ = $idCorte_ > 0 ? Kardex::where('id', $idCorte_)->value('saldos_cantidad') : 0;
@@ -391,12 +503,40 @@ class HornoController extends Controller
 			$kardex_->saldos_cantidad = $saldoBase_ +  $detalle->cantidad;
 
 			//$kardex_->id_ingreso_vehiculo_tronco = $id_ingreso_horno;
-			$kardex->id_tipo_movimiento = 16;
-			$kardex->id_movimiento = $id_ingreso_horno;
-			$kardex->codigo_movimiento = "";
+			$kardex_->id_tipo_movimiento = 16;
+			$kardex_->id_movimiento = $id_ingreso_horno;
+			$kardex_->codigo_movimiento = "";
 			//$kardex->fecha = $request->fecha;
 			$kardex_->id_usuario_inserta = $id_user;
 			$kardex_->save();
+
+			$idCorte_salida = ConsultaOxapampaMovimiento::where('id_producto', $idProducto)->where('id_movimiento', $id_descanso_detalle)->where('estado', 1)->orderBy('fecha', 'desc')->orderBy('id', 'desc')->value('id');
+			//$idCorte_saldos = ConsultaOxapampaMovimiento::where('id_producto', $idProducto)->where('id_movimiento', $id_ingreso_horno)->where('estado', 1)->orderBy('fecha', 'desc')->orderBy('id', 'desc')->value('saldos');
+
+			$saldoBase = $idCorte_salida > 0 ? ConsultaOxapampaMovimiento::where('id', $idCorte_salida)->value('saldos') : 0;
+			//$totalSaldosCantidadBase = $idCorte_ > 0 ? ConsultaOxapampaMovimiento::where('id', $idCorte_)->value('total_saldos') : 0;
+
+			//$consulta_oxapampa_movimiento = ConsultaOxapampaMovimiento::where('id_tipo_movimiento','2')->where('id_movimiento',$produccion_acerrado_madera_detalle->id)->where('estado',1)->first();
+			$consulta_oxapampa_movimiento = new ConsultaOxapampaMovimiento;
+			$consulta_oxapampa_movimiento->id_producto = $idProducto;
+			$consulta_oxapampa_movimiento->id_tipo_movimiento = '4';
+			$consulta_oxapampa_movimiento->id_movimiento = $id_descanso_detalle;
+			$consulta_oxapampa_movimiento->entradas = $consulta_oxapampa_movimientos->entradas;
+			$consulta_oxapampa_movimiento->costo_entradas = 0;//number_format($precio_promedio_final,2);
+			$consulta_oxapampa_movimiento->total_entradas = 0;//$precio_total_final;
+			$consulta_oxapampa_movimiento->salidas = 0;
+			$consulta_oxapampa_movimiento->costo_salidas = 0;
+			$consulta_oxapampa_movimiento->total_salidas = 0;
+			//$consulta_oxapampa_movimiento->saldos = round($saldoBase + $cantidad_horno_pies, 12);
+			$saldoCalculado = round($saldoBase + $consulta_oxapampa_movimientos->entradas, 12);
+			$consulta_oxapampa_movimiento->saldos = ($saldoCalculado == 0) ? 0 : $saldoCalculado;
+			$consulta_oxapampa_movimiento->costo_saldos = 0;//number_format($precio_promedio_final,2);
+			$consulta_oxapampa_movimiento->total_saldos = 0;//$totalSaldosCantidadBase + $precio_total_final;
+			$consulta_oxapampa_movimiento->id_almacen = '27';
+			$consulta_oxapampa_movimiento->fecha = Carbon::now()->format('Y-m-d');
+			$consulta_oxapampa_movimiento->estado = '1';
+			$consulta_oxapampa_movimiento->id_usuario_inserta = $id_user;
+			$consulta_oxapampa_movimiento->save();
 
 		}
 

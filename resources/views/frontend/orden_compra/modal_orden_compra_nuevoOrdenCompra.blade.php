@@ -1166,6 +1166,7 @@ function fn_save_orden_compra(){
     var canal = $('#canal').val();
     var almacen_destino = $('#almacen').val();
     var observacion = $('#observacion_vendedor').val();
+    var id_vendedor = $('#id_vendedor').val();
     
     if(tipo_documento==""){msg+="Ingrese el Tipo de Documento <br>";}
     if(empresa_vende==""){msg+="Ingrese la Empresa que Vende <br>";}
@@ -1184,6 +1185,8 @@ function fn_save_orden_compra(){
     }
 
     if(tipo_documento == 2){
+        
+        if(id_vendedor==""){msg+="Seleccione el Vendedor <br>";}
 
         $('#tblOrdenCompraDetalle tbody tr').each(function(index, fila){
             var filaIndex = index + 1;

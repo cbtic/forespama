@@ -64,6 +64,7 @@ class RequerimientoDispensacionController extends Controller
 		$p[]=$request->fecha_inicio;
 		$p[]=$request->fecha_fin;
 		$p[]=$request->numero_requerimiento_dispensacion;
+		$p[]=$request->numero_requerimiento;
 		$p[]=$request->almacen;
 		$p[]=$request->sede;
 		$p[]=$request->centro_costo;

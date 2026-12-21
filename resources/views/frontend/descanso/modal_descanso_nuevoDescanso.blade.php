@@ -255,6 +255,12 @@ function cargarDetalle(){
     });
 }
 
+function eliminarFila(button){
+
+    $(button).closest('tr').remove();
+
+}
+
 function calcularDiasDescanso() {
 
     var ingreso = document.getElementById('fecha_ingreso_descanso').value;

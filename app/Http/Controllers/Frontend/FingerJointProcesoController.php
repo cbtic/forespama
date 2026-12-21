@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Models\Producto;
 use App\Models\Almacene;
 use App\Models\TablaMaestra;
+use App\Models\Kardex;
 use Auth;
 
 class FingerJointProcesoController extends Controller
@@ -117,17 +118,17 @@ class FingerJointProcesoController extends Controller
 
         $id_finger_joint_proceso = $finger_joint_proceso->id;
 
-        $producto = Producto::find($descripcion[$index]);
+        //$producto = Producto::find($request->producto);
 
-        $kardex_buscar = Kardex::where("id_producto",$descripcion[$index])->where("id_almacen_destino",$request->almacen_destino)->orderBy('id', 'desc')->first();
+        $kardex_buscar = Kardex::where("id_producto",$request->producto)->where("id_almacen_destino",$request->almacen_destino)->orderBy('id', 'desc')->first();
         $kardex = new Kardex;
-        $kardex->id_producto = $descripcion[$index];
-        $kardex->salidas_cantidad = $cantidad_producto[$index];
+        $kardex->id_producto = $request->producto;
+        $kardex->salidas_cantidad = $request->cantidad_producto;
         if($kardex_buscar){
-            $cantidad_saldo = $kardex_buscar->saldos_cantidad - $cantidad_producto[$index];
+            $cantidad_saldo = $kardex_buscar->saldos_cantidad - $request->cantidad_producto;
             $kardex->saldos_cantidad = $cantidad_saldo;
         }else{
-            $kardex->saldos_cantidad = $cantidad_producto[$index];
+            $kardex->saldos_cantidad = $request->cantidad_producto;
         }
         $kardex->id_almacen_destino = $request->almacen_destino;
         $kardex->fecha = $request->fecha;
@@ -154,24 +155,24 @@ class FingerJointProcesoController extends Controller
 
             $finger_joint_proceso_detalle->save();
 
-            $producto = Producto::find($request->producto);
+            $idProducto = $descripcion[$index];
 
-            $kardex_buscar = Kardex::where("id_producto",$request->producto)->where("id_almacen_destino",$request->almacen_destino)->orderBy('id', 'desc')->first();
+            $kardex_buscar = Kardex::where("id_producto",$idProducto)->where("id_almacen_destino",$request->almacen_destino)->orderBy('id', 'desc')->first();
             $kardex = new Kardex;
-            $kardex->id_producto = $request->producto;
-            $kardex->entradas_cantidad = $request->cantidad_producto;
+            $kardex->id_producto = $idProducto;
+            $kardex->entradas_cantidad = $cantidad_ingreso[$index];
             if($kardex_buscar){
-                $cantidad_saldo = $kardex_buscar->saldos_cantidad + $request->cantidad_producto;
+                $cantidad_saldo = $kardex_buscar->saldos_cantidad + $cantidad_ingreso[$index];
                 $kardex->saldos_cantidad = $cantidad_saldo;
             }else{
-                $kardex->saldos_cantidad = $request->cantidad_producto;
+                $kardex->saldos_cantidad = $cantidad_ingreso[$index];
             }
             $kardex->id_almacen_destino = $request->almacen_destino;
             $kardex->fecha = $request->fecha;
             $kardex->id_usuario_inserta = $id_user;
             $kardex->id_tipo_movimiento = 2;
-            $kardex->id_movimiento = $empaquetado_operacion->id;
-            $kardex->codigo_movimiento = $empaquetado_operacion->codigo;
+            $kardex->id_movimiento = $finger_joint_proceso->id;
+            $kardex->codigo_movimiento = $finger_joint_proceso->codigo;
             $kardex->save();
         }
 

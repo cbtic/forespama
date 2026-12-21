@@ -171,6 +171,7 @@ class IngresoVehiculoTroncoController extends Controller
 		$ingresoVehiculoTronco->codigo = $codigo[0]->codigo;
 		$ingresoVehiculoTronco->save();
 		$id_ingreso_vehiculo_troncos = $ingresoVehiculoTronco->id;
+		$codigo_ingreso_vehiculo_troncos = $ingresoVehiculoTronco->codigo;
 		
 		/*************************/
 		
@@ -282,7 +283,7 @@ class IngresoVehiculoTroncoController extends Controller
 		//$kardex->id_ingreso_vehiculo_tronco = $id_ingreso_vehiculo_troncos;
 		$kardex->id_tipo_movimiento = 5;
 		$kardex->id_movimiento = $id_ingreso_vehiculo_troncos;
-		$kardex->codigo_movimiento = "";
+		$kardex->codigo_movimiento = $codigo_ingreso_vehiculo_troncos;
 		//$kardex->fecha = $request->fecha;
 		$kardex->id_usuario_inserta = $id_user;
 		$kardex->save();

@@ -31,7 +31,14 @@ $(document).ready(function () {
 
 	$("#persona_recibe_bus").select2({ width: '100%' });
 
-	$('#numero_dispensacion_bus').keypress(function(e){
+	$('#numero_requerimiento_dispensacion_bus').keypress(function(e){
+		if(e.which == 13) {
+			datatablenew();
+			return false;
+		}
+	});
+
+	$('#numero_requerimiento_bus').keypress(function(e){
 		if(e.which == 13) {
 			datatablenew();
 			return false;
@@ -39,6 +46,34 @@ $(document).ready(function () {
 	});
 
 	$('#almacen_bus').keypress(function(e){
+		if(e.which == 13) {
+			datatablenew();
+			return false;
+		}
+	});
+
+	$('#sede_bus').keypress(function(e){
+		if(e.which == 13) {
+			datatablenew();
+			return false;
+		}
+	});
+
+	$('#centro_costo_bus').keypress(function(e){
+		if(e.which == 13) {
+			datatablenew();
+			return false;
+		}
+	});
+
+	$('#persona_recibe_bus').keypress(function(e){
+		if(e.which == 13) {
+			datatablenew();
+			return false;
+		}
+	});
+
+	$('#situacion_bus').keypress(function(e){
 		if(e.which == 13) {
 			datatablenew();
 			return false;
@@ -112,6 +147,7 @@ function datatablenew(){
 			var fecha_inicio = $('#fecha_inicio_bus').val();
 			var fecha_fin = $('#fecha_fin_bus').val();
 			var numero_requerimiento_dispensacion = $('#numero_requerimiento_dispensacion_bus').val();
+			var numero_requerimiento = $('#numero_requerimiento_bus').val();
 			var almacen = $('#almacen_bus').val();
 			var sede = $('#sede_bus').val();
 			var centro_costo = $('#centro_costo_bus').val();
@@ -127,8 +163,8 @@ function datatablenew(){
                 "url": sSource,
                 "data":{NumeroPagina:iNroPagina,NumeroRegistros:iCantMostrar,
 						tipo_documento:tipo_documento,fecha_inicio:fecha_inicio,fecha_fin:fecha_fin,numero_requerimiento_dispensacion:numero_requerimiento_dispensacion,
-						almacen:almacen,sede:sede,centro_costo:centro_costo,persona_recibe:persona_recibe,situacion:situacion,estado:estado,
-						_token:_token
+						numero_requerimiento:numero_requerimiento,almacen:almacen,sede:sede,centro_costo:centro_costo,persona_recibe:persona_recibe,situacion:situacion,
+						estado:estado,_token:_token
                        },
                 "success": function (result) {
                     fnCallback(result);

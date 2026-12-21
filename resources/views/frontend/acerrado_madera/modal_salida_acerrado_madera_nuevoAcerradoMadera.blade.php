@@ -171,6 +171,10 @@ function fn_save_produccion_madera_acerrado(){
         msg += "No se ha agregado ningún registro <br>";
     }
 
+    if ($('#divAcerradoMaderaPendiente input[name="seleccionados[]"]:checked').length === 0) {
+        msg += "Seleccione al menos un Lote <br>";
+    }
+
     if(msg!=""){
         bootbox.alert(msg);
         return false;

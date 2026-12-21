@@ -34,13 +34,12 @@ class Descanso extends Model
 
     function getDetalleDescansoId($id){
 
-        $cad = "select dd.id,  ROW_NUMBER() OVER (PARTITION BY dd.id_descanso  ) AS row_num, dd.id_producto, p.codigo, p.denominacion nombre_producto, p.id_unidad_producto id_unidad_medida, 
-        dd.cantidad 
+        $cad = "select dd.id, ROW_NUMBER() OVER (PARTITION BY dd.id_descanso) AS row_num, dd.id_producto, p.codigo, p.denominacion nombre_producto, p.id_unidad_producto id_unidad_medida, dd.cantidad 
         from descanso_detalles dd 
         inner join productos p on dd.id_producto = p.id
         inner join descansos d on dd.id_descanso = d.id
-        where dd.id_descanso ='".$id."'
-        and dd.estado='1'
+        where dd.id_descanso = '".$id."'
+        and dd.estado = '1'
         order by dd.id asc";
         
 		$data = DB::select($cad);
