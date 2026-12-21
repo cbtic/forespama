@@ -6,6 +6,7 @@ use App\Http\Requests\AlmaceneRequest;
 use App\Models\Almacene;
 use App\Models\Ubigeo;
 use App\Models\User;
+use App\Models\Sede;
 use App\Models\Almacen_usuario;
 use RealRashid\SweetAlert\Facades\Alert;
 use App\Http\Controllers\Controller;
@@ -85,9 +86,11 @@ class AlmacenesController extends Controller
 		$almacen_model = new Almacene;
 		$almacen_usuario_model = new Almacen_usuario;
 		$user_model = new User;
+		$sede_model = new Sede;
 		$departamento = $ubigeo_model->getDepartamento();
 		$codigo = $almacen_model->getCodigo();
 		$user = $user_model->getUserAll();
+		$sede = $sede_model->getSedeAll();
 
 		if($id>0){
 			$almacen = Almacene::find($id);
@@ -102,7 +105,7 @@ class AlmacenesController extends Controller
 
 		//var_dump($codigo[0]->codigo);exit();
 
-		return view('frontend.almacenes.modal_almacenes_nuevoAlmacen',compact('id','departamento','codigo','almacen','user','almacen_usuario'));
+		return view('frontend.almacenes.modal_almacenes_nuevoAlmacen',compact('id','departamento','codigo','almacen','user','almacen_usuario','sede'));
 
     }
 
@@ -150,6 +153,7 @@ class AlmacenesController extends Controller
 		$almacen->estado = 1;
 		$almacen->telefono = $request->telefono;
 		$almacen->encargado = $request->encargado;
+		$almacen->id_sede = $request->sede;
 		//$almacen->id_user = $request->usuario;
 		$almacen->save();
 

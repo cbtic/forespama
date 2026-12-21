@@ -390,7 +390,7 @@ function agregarProducto(){
         var marca = '<select name="marca[]" id="marca' + n + '" class="form-control form-control-sm" onchange=""><option value="">--Seleccionar--</option><?php foreach ($marca as $row){?><option value="<?php echo htmlspecialchars($row->id); ?>"><?php echo htmlspecialchars(addslashes($row->denominiacion ?? '')); ?></option><?php }?></select>'
         //var estado_bien =  '<select name="estado_bien[]" id="estado_bien' + n + '" class="form-control form-control-sm" onChange=""><option value="">--Seleccionar--</option> <?php foreach ($estado_bien as $row) { ?> <option value="<?php echo $row->codigo ?>" <?php echo ($row->codigo == 1) ? "selected" : ""; ?>><?php echo $row->denominacion ?></option> <?php } ?> </select>';
         var unidad = '<select name="unidad_[]" id="unidad_' + n + '" class="form-control form-control-sm" onChange="" disabled> <option value="">--Seleccionar--</option> <?php foreach ($unidad as $row) {?> <option value="<?php echo $row->codigo?>"><?php echo $row->denominacion?></option> <?php } ?> </select><input type="hidden" name="unidad[]" id="unidad' + n + '" value="">';
-        var cantidad_ingreso = '<input name="cantidad_ingreso[]" id="cantidad_ingreso' + n + '" class="cantidad_ingreso form-control form-control-sm" value="" type="text" oninput="">';
+        var cantidad_ingreso = '<input name="cantidad_ingreso[]" id="cantidad_ingreso' + n + '" class="cantidad_ingreso form-control form-control-sm" value="" type="text" oninput="validarCantidadIngreso(this)" onblur="validarCantidadIngreso(this, true)">';
         var stock = '<input name="stock[]" id="stock' + n + '" class="stock form-control form-control-sm" value="" type="text" oninput="" readonly>';
         var usuario = '<select name="usuario[]" id="usuario' + n + '" class="form-control form-control-sm" onChange=""> <option value="">--Seleccionar--</option> <?php foreach ($usuario as $row) {?> <option value="<?php echo $row->id?>"><?php echo $row->apellido_paterno .' '. $row->apellido_materno .' '. $row->nombres ?></option> <?php } ?> </select>';
         var prioridad = '<select name="prioridad[]" id="prioridad' + n + '" class="form-control form-control-sm" onChange=""> <option value="">--Seleccionar--</option> <?php foreach ($prioridad as $row) {?> <option value="<?php echo $row->codigo?>"><?php echo $row->denominacion?></option> <?php } ?> </select>';
@@ -430,6 +430,24 @@ function agregarProducto(){
         $('#usuario' + n).select2({
             width: '100%',
         });
+    }
+}
+
+function validarCantidadIngreso(input, validarFinal = false) {
+
+    input.value = input.value.replace(/[^0-9.]/g, '');
+
+    var partes = input.value.split('.');
+
+    if (partes.length > 2) {
+        input.value = partes[0] + '.' + partes.slice(1).join('');
+    }
+
+    if (validarFinal && input.value !== '') {
+        if (parseFloat(input.value) <= 0 || isNaN(input.value)) {
+            input.value = '';
+            Swal.fire('Atención', 'La cantidad debe ser mayor que cero.', 'warning');
+        }
     }
 }
 

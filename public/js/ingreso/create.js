@@ -64,16 +64,31 @@ $(document).ready(function() {
 
 function guardar_ingreso() {
 
-    $.ajax({
-        url: "/ingreso_vehiculo_tronco/send_ingreso",
-        type: "POST",
-        data: $("#frmIngreso").serialize(),
-        success: function(result) {
-			//Limpiar();
-            //datatablenew();
-			location.reload();
-        }
-    });
+    var msg = "";
+
+    var placa = $('#placa').val();
+    var fecha_ingreso = $('#fecha_ingreso').val();
+    var tipo_maderas_id = $('#tipo_maderas_id').val();
+    var cantidad = $('#cantidad').val();
+    
+    if(placa==""){msg+="Ingrese la Placa <br>";}
+    if(fecha_ingreso==""){msg+="Ingrese la Fecha <br>";}
+    if(tipo_maderas_id==""){msg+="Ingrese el Tipo de Madera <br>";}
+    if(cantidad==""){msg+="Ingrese la Cantidad <br>";}
+
+    if(msg!=""){
+        bootbox.alert(msg);
+        return false;
+    }else{
+        $.ajax({
+            url: "/ingreso_vehiculo_tronco/send_ingreso",
+            type: "POST",
+            data: $("#frmIngreso").serialize(),
+            success: function(result) {
+                location.reload();
+            }
+        });
+    }
 }
 
 function formato_miles(numero) {
@@ -1865,7 +1880,7 @@ function datatablenew() {
 
             var idProyecto = odtable.row(this).data().id;
 
-            obtenerProyecto(idProyecto);
+            //obtenerProyecto(idProyecto);
 
 
             /*

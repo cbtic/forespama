@@ -138,6 +138,19 @@ Siguen pendientes:
 - Las rutas `/area/*` y `/moneda/*` de `routes/web.php` no exigen sesión: cualquiera puede crear o
   modificar monedas con `/moneda/send`.
 
+## Integración de master (21-12-2026)
+
+Se integraron los commits `293abe3d`, `85fa4664` y `c4c080e2` de master (Cesar): horno, descanso,
+almacenes con sede, productos priorizados, requerimiento de dispensación y tipo de cambio.
+
+- Conflicto en `modal_dispensacion_nuevoDispensacion.blade.php`: se mantuvo el `readonly` de master y
+  el `?? ''` de la migración.
+- Las 3 migraciones nuevas (`estado_priorizado`, `cerrado`, `id_sede`) solo agregan columnas.
+- `sp_listar_requerimiento_dispensacion_paginado` tiene un parámetro más; la versión anterior queda
+  como sobrecarga en la base y no se usa.
+- El tipo de cambio ahora usa la API de Decolecta y necesita `DECOLECTA_API_KEY` en `.env`; sin ella
+  responde 500 "No se ha configurado la API Key."
+
 ## Riesgos residuales
 
 - `round()`, `abs()`, `floor()` y `ceil()` lanzan `TypeError` en PHP 8 si reciben texto no numérico

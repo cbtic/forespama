@@ -105,33 +105,64 @@ class TipoCambioController extends Controller
 		
 		$fecha = Carbon::now()->toDateString();
 
-        if (TipoCambio::where('fecha', $fecha)->where('estado', 1)->exists()) {
+        if(TipoCambio::where('fecha', $fecha)->where('estado', 1)->exists()){
             \Log::info("Tipo de cambio ya registrado para la fecha: $fecha");
             return response()->json(['message' => 'Tipo de cambio ya registrado para hoy.'], 200);
         }
 
-        $response = Http::get('https://api.apis.net.pe/v1/tipo-cambio-sunat');
+		$apiKey = config('services.decolecta.key');
+
+		if(empty($apiKey)){
+			\Log::error('No se ha configurado la API Key.');
+
+			return response()->json([
+				'error' => 'No se ha configurado la API Key.'
+			], 500);
+		}
+		
+        //$response = Http::get('https://api.apis.net.pe/v1/tipo-cambio-sunat');
 		//$response = Http::withoutVerifying()->get('https://api.apis.net.pe/v1/tipo-cambio-sunat');
+		$response = Http::withToken($apiKey)->acceptJson()->timeout(20)->get('https://api.decolecta.com/v1/tipo-cambio/sunat');
+		
+		if(!$response->successful()){
+            \Log::error('Error al consultar.', [
+                'status' => $response->status(),
+                'response' => $response->json()
+            ]);
 
-        if ($response->successful()) {
-            $data = $response->json();
-
-			$tipoCambio = new TipoCambio;
-			$tipoCambio->fecha = $data['fecha'];
-			$tipoCambio->id_tipo_moneda_compra = 1;
-			$tipoCambio->id_tipo_moneda_venta = 2;
-			$tipoCambio->valor_compra = $data['compra'];
-			$tipoCambio->valor_venta = $data['venta'];
-			$tipoCambio->estado = 1;
-			$tipoCambio->save();
-
-            \Log::info("Tipo de cambio registrado exitosamente para $fecha", $data);
-
-            return response()->json(['message' => 'Tipo de cambio registrado correctamente.', 'data' => $data], 201);
-        } else {
-            \Log::error('Error al obtener tipo de cambio desde la API.');
-            return response()->json(['error' => 'No se pudo obtener el tipo de cambio.'], 500);
+            return response()->json([
+                'error' => 'No se pudo obtener el tipo de cambio.',
+                'status' => $response->status()
+            ], 500);
         }
+		
+		$data = $response->json();
+		
+		if(($data['date'] ?? null) != $fecha){
+			\Log::warning("La API no devolvió el tipo de cambio del día actual.", [
+				'fecha_solicitada' => $fecha,
+				'fecha_recibida' => $data['date']
+			]);
+
+			return response()->json([
+				'error' => 'El tipo de cambio del día actual todavía no está disponible.',
+				'fecha_solicitada' => $fecha,
+				'fecha_recibida' => $data['date']
+			], 404);
+		}
+
+		$tipoCambio = new TipoCambio;
+		$tipoCambio->fecha = $data['date'];
+		$tipoCambio->id_tipo_moneda_compra = 1;
+		$tipoCambio->id_tipo_moneda_venta = 2;
+		$tipoCambio->valor_compra = $data['buy_price'];
+		$tipoCambio->valor_venta = $data['sell_price'];
+		$tipoCambio->estado = 1;
+		$tipoCambio->save();
+
+		\Log::info("Tipo de cambio registrado exitosamente para {$data['date']}", $data);
+
+		return response()->json(['message' => 'Tipo de cambio registrado correctamente.', 'data' => $data], 201);
 	}
 
 	public function obtenerUltimoTipoCambio(){

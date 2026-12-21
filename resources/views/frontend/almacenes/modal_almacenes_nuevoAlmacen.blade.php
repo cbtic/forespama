@@ -155,7 +155,6 @@ $(document).ready(function() {
 		obtenerDatosUbigeo();
         cargarUsuario();
 	}
-
 });
 
 function obtenerProvincia(){
@@ -221,9 +220,7 @@ function obtenerDistrito(){
 			$('.loader').hide();
 			
 		}
-		
 	});
-	
 }
 
 function obtenerDatosUbigeo(){
@@ -244,11 +241,8 @@ function obtenerDatosUbigeo(){
                 $('#distrito').val(result[0].distrito);
 
             });
-            
         }
-        
     });
-
 }
 
 function obtenerDistrito_(callback){
@@ -281,7 +275,6 @@ function obtenerDistrito_(callback){
             callback();
         
         }
-        
     });
 }
 
@@ -363,9 +356,7 @@ function editarPuesto(id){
 			$('#id_tipo_plaza').val(result.id_tipo_plaza);
 			$('#numero_plazas').val(result.numero_plazas);
 		}
-		
 	});
-
 }
 
 function eliminarPuesto(id){
@@ -385,11 +376,11 @@ function eliminarPuesto(id){
 function fn_eliminar_puesto(id){
 	
 	$.ajax({
-            url: "/concurso/eliminar_puesto/"+id,
-            type: "GET",
-            success: function (result) {
-				datatablenewRequisito();
-            }
+        url: "/concurso/eliminar_puesto/"+id,
+        type: "GET",
+        success: function (result) {
+            datatablenewRequisito();
+        }
     });
 }
 
@@ -425,26 +416,24 @@ function fn_save_almacen(){
     var encargado = $('#encargado').val();
     var usuario = $('#usuario').val();
     var telefono = $('#telefono').val();
+    var id_sede = $('#id_sede').val();
 	
 	$.ajax({
-			url: "/almacenes/send_almacen",
-            type: "POST",
-            data : $("#frmAlmacen").serialize(),
-			success: function (result) {
-				$('#openOverlayOpc').modal('hide');
-                bootbox.alert("Se guard&oacute; satisfactoriamente"); 
-                //window.location.reload();
-				datatablenew();
-				//limpiar();
-								
-            }
+        url: "/almacenes/send_almacen",
+        type: "POST",
+        data : $("#frmAlmacen").serialize(),
+        success: function (result) {
+            $('#openOverlayOpc').modal('hide');
+            bootbox.alert("Se guard&oacute; satisfactoriamente"); 
+            //window.location.reload();
+            datatablenew();
+            //limpiar();
+                            
+        }
     });
 }
 
-
-
 </script>
-
 
 <body class="hold-transition skin-blue sidebar-mini">
 
@@ -493,6 +482,20 @@ function fn_save_almacen(){
                                         <label class="control-label form-control-sm">Sigla</label>
                                         <input id="sigla" name="sigla" on class="form-control form-control-sm"  value="<?php echo $almacen->sigla?>" type="text" >
                                     
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="form-group">
+                                        <label class="control-label form-control-sm">Sede</label>
+                                        <select name="sede" id="sede" class="form-control form-control-sm" onchange="">
+                                            <option value="">--Seleccionar--</option>
+                                            <?php
+                                            foreach ($sede as $row){?>
+                                                <option value="<?php echo $row->id ?>" <?php if($row->id==$almacen->id_sede)echo "selected='selected'"?>><?php echo $row->denominacion ?></option>
+                                                <?php 
+                                            }
+                                            ?>
+                                        </select>
                                     </div>
                                 </div>
                             </div>

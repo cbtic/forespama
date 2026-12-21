@@ -367,7 +367,7 @@ label.form-control-sm{
 									</div>
 
 									<div class="col-lg-2 col-md-2 col-sm-12 col-xs-12">
-										<input id="fecha_inicio_bus" name="fecha_inicio_bus" on class="form-control form-control-sm filtro-input"  placeholder="Fecha Inicio">
+										<input id="fecha_inicio_bus" name="fecha_inicio_bus" on class="form-control form-control-sm filtro-input" placeholder="Fecha Inicio">
 									</div>
 
 									<div class="col-lg-2 col-md-2 col-sm-12 col-xs-12">
@@ -375,7 +375,11 @@ label.form-control-sm{
 									</div>
 
 									<div class="col-lg-2 col-md-2 col-sm-12 col-xs-12">
-										<input id="numero_requerimiento_dispensacion_bus" name="numero_requerimiento_dispensacion_bus" on class="form-control form-control-sm filtro-input"  placeholder="N&uacute;mero requerimiento insumo">
+										<input id="numero_requerimiento_dispensacion_bus" name="numero_requerimiento_dispensacion_bus" on class="form-control form-control-sm filtro-input" placeholder="N&uacute;mero requerimiento insumo">
+									</div>
+
+									<div class="col-lg-2 col-md-2 col-sm-12 col-xs-12">
+										<input id="numero_requerimiento_bus" name="numero_requerimiento_bus" on class="form-control form-control-sm filtro-input" placeholder="N&uacute;mero requerimiento Origen">
 									</div>
 
 									<div class="col-lg-3 col-md-3 col-sm-12 col-xs-12">

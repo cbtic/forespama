@@ -699,6 +699,10 @@ $('#bien_servicio').on('change', function () {
   }
 });
 
+function formatoPrecio(valor) {
+    return Number.isFinite(valor) ? valor.toFixed(2) : '';
+}
+
 function obtenerPrecios(campo){
 
     var costo = parseFloat($('#costo_unitario').val());
@@ -714,16 +718,16 @@ function obtenerPrecios(campo){
             valor = precio / igv;
             margen = (1 - (costo / valor)) * 100;
 
-            $('#valor_venta').val(valor.toFixed(2));
-            $('#margen').val(margen.toFixed(2));
+            $('#valor_venta').val(formatoPrecio(valor));
+            $('#margen').val(formatoPrecio(margen));
 
         }else if(margen){
 
             valor = costo * (1 + margen/100);
             precio = valor * igv;
 
-            $('#valor_venta').val(valor.toFixed(2));
-            $('#precio_venta').val(precio.toFixed(2));
+            $('#valor_venta').val(formatoPrecio(valor));
+            $('#precio_venta').val(formatoPrecio(precio));
         }
 
     }
@@ -735,11 +739,10 @@ function obtenerPrecios(campo){
             valor = costo / (1 - margen/100);
             precio = valor * igv;
 
-            $('#valor_venta').val(valor.toFixed(2));
-            $('#precio_venta').val(precio.toFixed(2));
+            $('#valor_venta').val(formatoPrecio(valor));
+            $('#precio_venta').val(formatoPrecio(precio));
 
         }
-
     }
 
     if(campo == 'valor'){
@@ -747,8 +750,8 @@ function obtenerPrecios(campo){
         margen = (1 - (costo / valor)) * 100;
         precio = valor * igv;
 
-        $('#margen').val(margen.toFixed(2));
-        $('#precio_venta').val(precio.toFixed(2));
+        $('#margen').val(formatoPrecio(margen));
+        $('#precio_venta').val(formatoPrecio(precio));
 
     }
 
@@ -757,8 +760,8 @@ function obtenerPrecios(campo){
         valor = precio / igv;
         margen = (1 - (costo / valor)) * 100;
 
-        $('#valor_venta').val(valor.toFixed(2));
-        $('#margen').val(margen.toFixed(2));
+        $('#valor_venta').val(formatoPrecio(valor));
+        $('#margen').val(formatoPrecio(margen));
 
     }
 

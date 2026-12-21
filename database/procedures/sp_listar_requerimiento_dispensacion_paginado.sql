@@ -1,4 +1,6 @@
-CREATE OR REPLACE FUNCTION public.sp_listar_requerimiento_dispensacion_paginado(p_tipo_documento character varying, p_fecha_inicio character varying, p_fecha_fin character varying, p_numero_requerimiento_dispensacion character varying, p_almacen character varying, p_sede character varying, p_centro_costo character varying, p_persona_recibe character varying, p_situacion character varying, p_estado character varying, p_pagina character varying, p_limit character varying, p_ref refcursor)
+-- DROP FUNCTION public.sp_listar_requerimiento_dispensacion_paginado(varchar, varchar, varchar, varchar, varchar, varchar, varchar, varchar, varchar, varchar, varchar, varchar, refcursor);
+
+CREATE OR REPLACE FUNCTION public.sp_listar_requerimiento_dispensacion_paginado(p_tipo_documento character varying, p_fecha_inicio character varying, p_fecha_fin character varying, p_numero_requerimiento_dispensacion character varying, p_numero_requerimiento character varying, p_almacen character varying, p_sede character varying, p_centro_costo character varying, p_persona_recibe character varying, p_situacion character varying, p_estado character varying, p_pagina character varying, p_limit character varying, p_ref refcursor)
  RETURNS refcursor
  LANGUAGE plpgsql
 AS $function$
@@ -45,6 +47,10 @@ begin
 	 v_where:=v_where||'And rd.codigo = '''||p_numero_requerimiento_dispensacion||''' ';
 	End If;
 
+	If p_numero_requerimiento<>'' Then
+	 v_where:=v_where||'And r.codigo = '''||p_numero_requerimiento||''' ';
+	End If;
+	
 	If p_almacen<>'' Then
 	 v_where:=v_where||'And rd.id_almacen = '''||p_almacen||''' ';
 	End If;

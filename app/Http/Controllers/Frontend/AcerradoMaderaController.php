@@ -264,6 +264,7 @@ class AcerradoMaderaController extends Controller
 				$idCorte_ = ConsultaOxapampaMovimiento::where('id_producto', $idProducto)->where('id_almacen', '21')->where('id_tipo_movimiento', 1)->whereDate('fecha', '<=', Carbon::now())->orderBy('fecha', 'desc')->orderBy('id', 'desc')->value('id');
 
 				$saldoBase = $idCorte_ > 0 ? ConsultaOxapampaMovimiento::where('id', $idCorte_)->value('saldos') : 0;
+				//dd($saldoBase);exit();
 				$totalSaldosCantidadBase = $idCorte_ > 0 ? ConsultaOxapampaMovimiento::where('id', $idCorte_)->value('total_saldos') : 0;
 
 				$consulta_oxapampa_movimiento = new ConsultaOxapampaMovimiento;
@@ -276,7 +277,9 @@ class AcerradoMaderaController extends Controller
 				$consulta_oxapampa_movimiento->salidas = $total_volumen;
 				$consulta_oxapampa_movimiento->costo_salidas = number_format($total_costo,2);
 				$consulta_oxapampa_movimiento->total_salidas = number_format($total_precio,2);
-				$consulta_oxapampa_movimiento->saldos = $saldoBase + $total_volumen;
+				$saldoCalculado = round($saldoBase - $total_volumen, 12);
+				$consulta_oxapampa_movimiento->saldos = ($saldoCalculado == 0) ? 0 : $saldoCalculado;
+				//$consulta_oxapampa_movimiento->saldos = $saldoBase - $total_volumen;
 				$consulta_oxapampa_movimiento->costo_saldos = 0;//number_format($precio_promedio_final,2);
 				$consulta_oxapampa_movimiento->total_saldos = $totalSaldosCantidadBase - number_format($total_precio,2);
 				$consulta_oxapampa_movimiento->id_almacen = '21';
