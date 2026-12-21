@@ -151,6 +151,23 @@ almacenes con sede, productos priorizados, requerimiento de dispensación y tipo
 - El tipo de cambio ahora usa la API de Decolecta y necesita `DECOLECTA_API_KEY` en `.env`; sin ella
   responde 500 "No se ha configurado la API Key."
 
+## Verificación del 21-12-2026
+
+Barrido completo comparando master (PHP 7.4, Laravel 8, PG 9.6) con esta rama (PHP 8.6, Laravel 13,
+PG 18) sobre copias desechables con los mismos datos: 772 rutas de lectura y 194 de escritura.
+Ninguna ruta que funciona en master falla en la rama. Corregido en esta verificación:
+
+- Doble factor (2FA): laragear/two-factor guarda `shared_secret` y `recovery_codes` cifrados, pero
+  laraguard los guardaba en texto plano y `recovery_codes` era `json` (no admite el texto cifrado) y
+  `shared_secret` `varchar(255)` (el valor cifrado ocupa 256). Activar 2FA daba 500 para cualquier usuario.
+  La migración `2026_12_21_000001_encrypt_two_factor_authentications_secrets` pasa ambas columnas a
+  `text` y cifra los valores antiguos (reversible).
+- Desactivar 2FA daba 500: la regla de validación `totp_code` de laraguard se llama `totp` en laragear.
+- `composer audit` encontró 41 avisos de seguridad publicados el 16-12-2026 en Symfony 8.2.1, Guzzle y
+  phpseclib; se actualizaron a 8.2.2, 7.19.1 y 4.0.5 (solo parches). `npm audit` sin avisos.
+- Avisos `DEPRECATED` de PHP 8.1+ (null en `number_format()` y `htmlspecialchars()`) en
+  `lista_pagos_anio`, `modal_productos_nuevoProducto` y `modal_productos_nuevoMantenimientoPrecioProducto`.
+
 ## Riesgos residuales
 
 - `round()`, `abs()`, `floor()` y `ceil()` lanzan `TypeError` en PHP 8 si reciben texto no numérico
